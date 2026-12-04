@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>കേരളോത്സവം സർട്ടിഫിക്കറ്റ്</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@600;800&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Serif+Malayalam:wght@400;700&family=Cinzel:wght@600;800&family=UnifrakturMaguntia&family=EB+Garamond:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a certificate counter — quiet controls, the certificate is the hero.
+   IDEA: a printing desk where the kasavu-bordered certificate sits on top of the winners' register.
+   PICTURE: live certificate preview, large, beside the entry form.
+   COLOUR and TYPE: white, deep maroon, kasavu gold; Anek Malayalam titles, Noto Sans Malayalam body.
+   LAYOUT: preview + form in two columns, register list below; stacks under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141214);--panel:light-dark(#faf7f2,#1d1a1d);--ink:light-dark(#1d1b1e,#efe9ea);--mute:light-dark(#6b6468,#a79fa3);--line:light-dark(#e6dfd8,#353035);--mar:light-dark(#7d1a36,#c9566f);--gold:#c4952c;--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Noto Sans Malayalam",system-ui,sans-serif;overflow-x:clip}
+header{background:#5e1229;color:#fff;border-bottom:4px solid var(--gold);padding:14px max(3vw,14px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{font:800 clamp(22px,3vw,30px)/1.1 "Anek Malayalam",sans-serif;margin:0}header small{color:#e7c97f}
+.mode{font-size:12.5px;background:#ffffff1a;padding:4px 10px;border-radius:20px}
+main{padding:18px max(3vw,14px) 60px;max-width:1500px;margin:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{background:transparent;color:var(--ink);border-color:var(--line)}.tabs button.on{background:var(--mar);color:#fff;border-color:var(--mar)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font:700 20px/1.2 "Anek Malayalam",sans-serif;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-height:42px}
+textarea{min-height:140px;font-family:monospace;font-size:13.5px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-bottom:12px}.f .w2{grid-column:1/-1}
+button,.btn{font:inherit;font-size:14.5px;border:1px solid var(--mar);background:var(--mar);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px;display:inline-flex;gap:6px;align-items:center}
+button.g{background:transparent;color:var(--mar)}button.y{background:var(--gold);border-color:var(--gold);color:#2a1218;font-weight:600}button.r{background:var(--bad);border-color:var(--bad)}button.s{min-height:32px;padding:3px 10px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.end{justify-content:flex-end}
+.pv{width:100%;aspect-ratio:297/210;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px #0002}
+.pv iframe{border:0;width:297mm;height:210mm;transform-origin:0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}.muted{color:var(--mute);font-size:13px}.err{color:var(--bad);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);margin:0;cursor:pointer;font-size:14px}.chips input{width:auto;min-height:0}
+.ov{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.ov.on{display:flex}
+.dlg{background:var(--bg);border-radius:12px;max-width:560px;width:100%;padding:18px;border-top:5px solid var(--gold)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;z-index:99;max-width:90vw}#toast.on{opacity:1}
+.big{font-size:16px;min-height:50px;padding:10px 20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+[hidden]{display:none!important}
+.login{max-width:400px;margin:7vh auto;border-top:5px solid var(--gold)}.login .f{grid-template-columns:1fr}
+#who{font-size:13px;gap:6px}header .hb{background:#ffffff1a;border-color:#ffffff40;color:#fff;min-height:32px;padding:3px 10px;font-size:13px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div><h1>കേരളോത്സവം 2026 — സർട്ടിഫിക്കറ്റ് പ്രിന്റിംഗ്</h1><small id="hsub">ജില്ലാ പഞ്ചായത്ത്</small></div><div class="row"><span class="mode" id="mode">ഈ ബ്രൗസറിൽ സൂക്ഷിക്കുന്നു</span><span id="who" class="row"></span></div></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="entry" class="on">1. വിജയികളെ ചേർക്കുക</button><button data-t="paste">2. Excel-ൽ നിന്ന് ഒന്നിച്ച്</button><button data-t="print">3. പ്രിന്റ് ചെയ്യുക</button><button data-t="setup">ക്രമീകരണങ്ങൾ</button><button data-t="data">ബാക്കപ്പ്</button><button data-t="users">ഉപയോക്താക്കൾ</button></div>
+<div id="view"></div>
+</main>
+<div class="ov" id="ov"><div class="dlg" id="dlg"></div></div><div id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+const dmy=d=>d?d.split('-').reverse().join('.'):'';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+const CRIT={
+c1:'ശബ്ദഭംഗിയും സ്വരസമന്വയവും|ആധികാരികതയും സാംസ്കാരിക പ്രസക്തിയും|സംഘ ഏകോപനവും വേദി അവതരണവും|സംഗീതാത്മകതയും സർഗ്ഗാത്മകതയും|മൊത്തത്തിലുള്ള സ്വാധീനം',
+c2:'പാരമ്പര്യ ആധികാരികത|ഏകോപനം|വേഷവും അവതരണവും|ഊർജ്ജവും ഭാവപ്രകടനവും|പ്രേക്ഷകരിലുള്ള സ്വാധീനം',
+c3:'വിഷയവും പ്രസക്തിയും|ഉള്ളടക്കവും സന്ദേശവും|അഭിനയവും സംഭാഷണ അവതരണവും|സർഗ്ഗാത്മകതയും മൗലികതയും|പ്രേക്ഷക പങ്കാളിത്തവും അവതരണവും',
+c4:'വിഷയത്തോടുള്ള അനുയോജ്യത|സർഗ്ഗാത്മകതയും മൗലികതയും|രൂപത്തിന്റെയും ഘടനയുടെയും ഏകോപനം|ദൃശ്യാവിഷ്കാരം, ഭാഷ എന്നിവയിലെ വ്യക്തത',
+c5:'വിഷയത്തോടുള്ള അനുയോജ്യത|നിറങ്ങളുടെ വിന്യാസം|സർഗ്ഗാത്മകതയും പുതുമയും|കലാസൃഷ്ടിയുടെ ഗുണനിലവാരം|മൊത്തത്തിലുള്ള രൂപകല്പന',
+voc:'ശാരീരം|ശ്രുതിലയം|ജ്ഞാനഭാവം|സാഹിത്യം|താളം|മനോധർമ്മം|പക്കമേളങ്ങളുടെ സമ്മിശ്രണം',
+dan:'ആകാരസുഷമ|വേഷം|ഭാവപ്രകടനം|മുദ്രകളുടെ പൂർണ്ണത|താളം|ചുവടുവയ്പ്പ്|സാഹിത്യശുദ്ധി',
+flu:'നാദം|താളം|മനോധർമ്മം|ശ്രുതിലയപ്രയോഗം',vee:'ശ്രുതിചേർച്ച|നാദം|രാഗഭാവം|താളം|താളക്കമ്പികളുടെ പ്രയോഗസിദ്ധി|മീട്ട്',
+tab:'നാദം|അംഗുലീപ്രയോഗം|ലയം|മനോധർമ്മം|ചൊൽശുദ്ധം',har:'നാദം|രാഗഭാവം|താളം|മനോധർമ്മം|ശ്രുതിലയം',git:'നാദം|രാഗഭാവം|താളം|ശ്രുതിചേർച്ച|മീട്ട്',
+lal:'ശ്രുതിലയം|ശാരീരം|ജ്ഞാനഭാവം|താളം|സാഹിത്യശുദ്ധി',map:'തനിമയാർന്ന അവതരണം|ശ്രുതിലയം|താളം|സാഹിത്യശുദ്ധി|ശബ്ദമാധുര്യം|ഉച്ചാരണശുദ്ധി',
+nad:'തനിമയാർന്ന അവതരണം|താളം|ശ്രുതിലയവും ശബ്ദഭംഗിയും|സാഹിത്യതനിമ|വിഷയ, താള ചേർച്ച|പാട്ടിന്റെ തനതു ഭാഷ',
+kav:'മനഃപാഠം|അക്ഷരസ്ഫുടത|ഭാവ ശബ്ദ പ്രകടനം|ആശയസ്പഷ്ടീകരണം|പദാന്വയഭംഗി|പദവിച്ഛേദഭംഗി|ഉച്ചാരണശുദ്ധി|സാഹിത്യശുദ്ധി',
+sgh:'ശ്രുതിശുദ്ധി|ലയം|അക്ഷരസ്ഫുടത|ഭാവം|താളം|ആലാപനപ്പൊരുത്തം',des:'വേഷത്തനിമ|അക്ഷരസ്ഫുടത|ശ്രുതിലയം|താളം|ആലാപനപ്പൊരുത്തം',
+nds:'ആകാരസുഷമ|വേഷം|ഭാവപ്രകടനം|താളം|ചലനഭംഗി',ker:'ആകാരസുഷമ|വേഷം|ഭാവപ്രകടനം|ചുവടുവയ്പ്പ്|മുദ്രകളുടെ ശുദ്ധി',
+kat:'ആഹാര്യം|താളം|കലാശങ്ങളുടെ വൃത്തി|ചതുർവ്വിധ അഭിനയത്തികവ്|മനോധർമ്മം|മുദ്രയുടെ വടിവ്|പശ്ചാത്തല സംഗീത ആലാപനം',
+ott:'വേഷഭംഗി|അഭിനയം|താളം|സംഗീതഗുണവും പശ്ചാത്തലവും|സാഹിത്യശുദ്ധിയും ഉച്ചാരണവും|അവതരണശൈലി',
+vio:'നാദം|രാഗഭാവം|ശ്രുതിലയം|വില്ലിടുന്നത്|താളം',che:'നാദശുദ്ധി|കോൽപ്രയോഗം|താളം|മനോധർമ്മം',mad:'താളം|സാധകം|മേളം|നാദം|പൂർണ്ണത',
+kvr:'ആശയസ്ഫുടത|ഭാഷാശുദ്ധി|അവതരണശൈലി|സാഹിത്യശുദ്ധി|കാവ്യഭംഗി',kth:'ആശയസ്ഫുടത|ഭാഷാശുദ്ധി|അവതരണശൈലി|സാഹിത്യശുദ്ധി',
+wat:'രചനാവൈഭവം|നിറക്കൂട്ട്|മനോധർമ്മം|ആശയവ്യക്തത|വിഷയബന്ധം',pen:'രചനാവൈഭവം|മനോധർമ്മം|ആശയവ്യക്തത|വിഷയബന്ധം',
+car:'ആശയവ്യക്തത|തനിമ|മനോധർമ്മം|വിഷയബന്ധം|രചനാവൈഭവം',
+nat:'പ്രമേയം|അഭിനയം (ചതുർവ്വിധം)|അഭിനയപ്പൊരുത്തം|ദീപവിധാനം|പശ്ചാത്തല സംഗീതം|സംവിധാനം|സമഗ്രഭാവാവിഷ്കാരം',
+mon:'സംഭാഷണ ശൈലീകരണം|ആശയസ്ഫുടത|അഭിനയം|പ്രമേയം|പാത്രവൽക്കരണം',mim:'ശബ്ദാനുകരണ മികവ്|വിഷയത്തോടുള്ള നീതി|വാചികാഭിനയം|തന്മയത്വം|ആംഗികാഭിനയം',
+mie:'പ്രമേയം|മൂകാഭിനയ മികവ്|ഭാവാവിഷ്കാരം|വേഷഭംഗി|പശ്ചാത്തല സംഗീതപ്പൊരുത്തം|സംഘനടനപ്പൊരുത്തം|ആശയ പ്രകാശനക്ഷമത',
+pra:'ആശയസ്ഫുടത|അക്ഷരസ്ഫുടത|ഭാഷാശുദ്ധി|ധാരാവാഹിത്വം|ശബ്ദനിയന്ത്രണം|വിഷയബന്ധം',
+kpr:'കഥാവസ്തു|ഉച്ചാരണശുദ്ധി|ഭാഷാശുദ്ധി|ആശയാവിഷ്കരണം|ഭാവശബ്ദം|സാഹിത്യ-സംഗീത യോജിപ്പ്|അഭിനയം|പശ്ചാത്തല സംഗീത യോജിപ്പ്',
+kol:'വേഷത്തനിമ|ചുവടുവയ്പ്പ്|പാട്ടിന്റെ തനിമ|താളവും പശ്ചാത്തലസംഗീതവും|സംഘനടനചേർച്ച|മെയ്‌വഴക്കം|തനിമയാർന്ന അവതരണം|താളവും കോലടക്കവും',
+val:'വേഷം|താളം|ശ്രുതി|അംഗചലന ചേർച്ച|സാഹിത്യശുദ്ധി',daf:'ബൈത്ത്|താളങ്ങൾ (ഒറ്റമുട്ട്, മൂന്നുമുട്ട് തുടങ്ങിയവ)|വാദ്യവാദനം|അവതരണം',
+opp:'ഇശൽ|പാട്ടിന്റെ സാഹിത്യം|താളവും കൈയടിയുടെ ചേർച്ചയും|ശ്രുതിലയവും ശബ്ദഭംഗിയും|തനിമയാർന്ന അവതരണം|വേഷവും പശ്ചാത്തലസംഗീതവും|സംഘനടനചേർച്ച',
+cme:'താളം|ശുദ്ധി|മേളത്തിന്റെ യോജിപ്പ്|നാദം|പൂർണ്ണത',moh:'ആകാരസുഷമ|വേഷം|ഭാവപ്രകടനം|ചുവടുവയ്പ്പ്|മുദ്രകളുടെ പൂർണ്ണത|താളവും പശ്ചാത്തലസംഗീതവും|സാഹിത്യശുദ്ധി',
+thi:'വേഷത്തനിമ|ചലനം|താളം|ചുവട്|സംഘനടനചേർച്ച|സാഹിത്യശുദ്ധി',mar:'കഥാവിഷ്കാരം|ആകാരസുഷമ|ചുവടുവയ്പ്പ്|താളബോധം|അവതരണത്തനിമ|സംഘനടനചേർച്ച|വേഷത്തനിമ',
+sng:'നർത്തകർ തമ്മിലുള്ള യോജിപ്പ്|ചലനഭംഗി|വേഷത്തനിമ|താളം|അവതരണം|രംഗബിംബകല്പന',kal:'മെയ്‌വഴക്കം|സാങ്കേതിക മികവ്|സമയം|ആവിഷ്കാര സൗന്ദര്യം|അവതരണഭംഗി|വേഗത'};
+// [no, ml, en, type, max, minutes, gender, crit]
+const KALA=[
+[1,'നാടോടിപ്പാട്ട് (ഗ്രൂപ്പ്)','Folk Song (Group)','g',10,'5-8','A','c1','nyf'],[2,'നാടോടി നൃത്തം (ഗ്രൂപ്പ്)','Folk Dance (Group)','g',10,'5-8','A','c2','nyf'],
+[3,'സ്ട്രീറ്റ് പ്ലേ (ഹിന്ദി/ഇംഗ്ലീഷ്)','Street Play (Hindi/English)','g',10,'7','A','c3','nyf'],[4,'കവിതാരചന (ഹിന്ദി/ഇംഗ്ലീഷ്)','Poetry Writing (Hindi/English)','i',1,'90','A','c4','nyf'],
+[5,'പെയിന്റിംഗ്','Painting','i',1,'360','A','c5','nyf'],
+[6,'വായ്പ്പാട്ട് (ക്ലാസിക്കൽ - ഹിന്ദുസ്ഥാനി)','Vocal Music (Classical - Hindustani)','i',1,'15','A','voc'],[7,'കർണ്ണാടക സംഗീതം','Carnatic Music','i',1,'15','A','voc'],
+[8,'ഭരതനാട്യം','Bharathanatyam','i',1,'15','A','dan'],[9,'കുച്ചുപ്പുടി','Kuchipudi','i',1,'15','A','dan'],[10,'ഫ്ളൂട്ട്','Flute','i',1,'15','A','flu'],
+[11,'വീണ','Veena','i',1,'15','A','vee'],[12,'തബല','Tabla','i',1,'10','A','tab'],[13,'മൃദംഗം','Mridangam','i',1,'10','A','tab'],
+[14,'ഹാർമോണിയം (ലൈറ്റ്)','Harmonium (Light)','i',1,'10','A','har'],[15,'ഗിത്താർ','Guitar','i',1,'10','A','git'],
+[16,'ലളിതഗാനം (വനിത)','Light Music (Female)','i',1,'5','F','lal'],[17,'ലളിതഗാനം (പുരുഷൻ)','Light Music (Male)','i',1,'5','M','lal'],
+[18,'മാപ്പിളപ്പാട്ട്','Mappilappattu','i',1,'5','A','map'],[19,'നാടോടിപ്പാട്ട് (സിംഗിൾ)','Folk Song (Single)','i',1,'5','A','nad'],
+[20,'കവിതാലാപനം','Poetry Recitation','i',1,'5','A','kav'],[21,'സംഘഗാനം','Group Song','g',7,'10','A','sgh'],[22,'ദേശഭക്തിഗാനം','Patriotic Song','g',7,'7','A','des'],
+[23,'നാടോടി നൃത്തം (സിംഗിൾ)','Folk Dance (Single)','i',1,'10','A','nds'],[24,'കേരള നടനം','Kerala Natanam','i',1,'15','A','ker'],
+[25,'കഥകളി (ഒരു വേഷം മാത്രം)','Kathakali (Single Role)','i',1,'30','A','kat'],[26,'ഓട്ടൻ തുള്ളൽ','Ottan Thullal','i',1,'15','A','ott'],
+[27,'വയലിൻ (പൗരസ്ത്യം)','Violin (Eastern)','i',1,'10','A','vio'],[28,'വയലിൻ (പാശ്ചാത്യം)','Violin (Western)','i',1,'10','A','vio'],
+[29,'ചെണ്ട','Chenda','i',1,'10','A','che'],[30,'മദ്ദളം','Maddalam','i',1,'10','A','mad'],[31,'കവിതാരചന','Poetry Writing (Malayalam)','i',1,'120','A','kvr'],
+[32,'കഥാരചന','Story Writing','i',1,'120','A','kth'],[33,'പെയിന്റിംഗ് (വാട്ടർകളർ)','Painting (Water Colour)','i',1,'120','A','wat'],
+[34,'പെൻസിൽ ഡ്രോയിംഗ്','Pencil Drawing','i',1,'120','A','pen'],[35,'കാർട്ടൂൺ','Cartoon','i',1,'60','A','car'],
+[36,'ഏകാങ്ക നാടകം (മലയാളം)','One Act Play (Malayalam)','g',12,'45','A','nat'],[37,'മോണോ ആക്ട്','Mono Act','i',1,'5','A','mon'],
+[38,'മിമിക്രി','Mimicry','i',1,'5','A','mim'],[39,'മൈം','Mime','g',7,'10','A','mie'],[40,'പ്രസംഗം (മലയാളം)','Elocution (Malayalam)','i',1,'5','A','pra'],
+[41,'കഥാപ്രസംഗം','Kathaprasangam','i',1,'30','A','kpr'],[42,'കളിമൺ ശില്പനിർമ്മാണം','Clay Modelling','i',1,'180','A',''],
+[43,'കോൽക്കളി','Kolkali','g',12,'10','M','kol'],[44,'വള്ളംകളിപ്പാട്ട് (കുട്ടനാടൻ ശൈലി)','Vallamkali Pattu (Kuttanadan)','g',10,'10','M','val'],
+[45,'വള്ളംകളിപ്പാട്ട് (ആറന്മുള ശൈലി)','Vallamkali Pattu (Aranmula)','g',10,'10','M','val'],[46,'ദഫ്മുട്ട്','Duff Muttu','g',10,'10','M','daf'],
+[47,'വട്ടപ്പാട്ട്','Vattappattu','g',10,'10','M','opp'],[48,'ചെണ്ടമേളം','Chendamelam','g',7,'10','M','cme'],
+[49,'മോഹിനിയാട്ടം','Mohiniyattam','i',1,'10','F','moh'],[50,'ഒപ്പന','Oppana','g',10,'10','F','opp'],[51,'തിരുവാതിര','Thiruvathira','g',10,'10','F','thi'],
+[52,'മാർഗ്ഗംകളി','Margamkali','g',10,'10','F','mar'],[53,'സംഘനൃത്തം','Group Dance','g',7,'10','F','sng'],[54,'മെഹന്തി (മൈലാഞ്ചി ഇടൽ)','Mehandi','g',2,'150','F','']];
+const ATH=[['100 മീറ്റർ','100 m'],['200 മീറ്റർ','200 m'],['400 മീറ്റർ','400 m'],['800 മീറ്റർ','800 m'],['1500 മീറ്റർ','1500 m'],['5000 മീറ്റർ','5000 m'],
+['4×100 മീറ്റർ റിലേ','4×100 m Relay','relay'],['ഷോട്ട്പുട്ട്','Shot Put','sp'],['ഡിസ്കസ് ത്രോ','Discus Throw','dt'],['ജാവലിൻ ത്രോ','Javelin Throw','jt'],
+['ലോംഗ് ജംപ്','Long Jump'],['ഹൈ ജംപ്','High Jump'],['ട്രിപ്പിൾ ജംപ്','Triple Jump']];
+const AGRP={M:['പുരുഷന്മാർ (20-40)','Men (20-40)','M','op'],W:['വനിതകൾ (20-40)','Women (20-40)','F','op'],SB:['സീനിയർ ആൺകുട്ടികൾ (15-20)','Senior Boys (15-20)','M','sr'],SG:['സീനിയർ പെൺകുട്ടികൾ (15-20)','Senior Girls (15-20)','F','sr']};
+const SWIM=[['ഫ്രീസ്റ്റൈൽ 50 മീ.','Freestyle 50 m'],['ഫ്രീസ്റ്റൈൽ 100 മീ.','Freestyle 100 m'],['ഫ്രീസ്റ്റൈൽ 200 മീ.','Freestyle 200 m'],['ബട്ടർഫ്ലൈ 50 മീ.','Butterfly 50 m'],
+['ബട്ടർഫ്ലൈ 100 മീ.','Butterfly 100 m'],['ബാക്ക്സ്ട്രോക്ക് 50 മീ.','Backstroke 50 m'],['ബാക്ക്സ്ട്രോക്ക് 100 മീ.','Backstroke 100 m'],
+['ബ്രെസ്റ്റ് സ്ട്രോക്ക് 50 മീ.','Breaststroke 50 m'],['ബ്രെസ്റ്റ് സ്ട്രോക്ക് 100 മീ.','Breaststroke 100 m'],['മെഡ്‌ലെ (വ്യക്തിഗതം) 200 മീ.','Individual Medley 200 m']];
+// games: [ml,en,type,maxM,maxF] (0 = not held)
+const GAMES=[['വോളിബോൾ','Volleyball','g',12,12],['ഷട്ടിൽ ബാഡ്മിന്റൺ (സിംഗിൾസ്)','Shuttle Badminton (Singles)','i',1,1],['ഷട്ടിൽ ബാഡ്മിന്റൺ (ഡബിൾസ്)','Shuttle Badminton (Doubles)','g',2,2],
+['ഫുട്ബോൾ','Football','g',18,0],['ബാസ്കറ്റ്ബോൾ','Basketball','g',12,12],['ട്വന്റി-20 ക്രിക്കറ്റ്','Twenty-20 Cricket','g',15,0],['കബഡി','Kabaddi','g',12,10],
+['വടംവലി','Tug of War','g',9,9],['ചെസ്സ്','Chess','i',1,1],['ആർച്ചറി (വ്യക്തിഗതം)','Archery (Individual)','i',1,1],['ആർച്ചറി (ടീം)','Archery (Team)','g',4,4]];
+const KALARI=[['ഒറ്റച്ചുവട് (തെക്കൻ)','Ottachuvadu (Southern)',1],['കൂട്ടച്ചുവട് (തെക്കൻ)','Koottachuvadu (Southern)',1],['കുറുവടി (തെക്കൻ)','Kuruvadi (Southern)',2],
+['നെടുവടി (തെക്കൻ)','Neduvadi (Southern)',2],['മെയ്പ്പയറ്റ് (വടക്കൻ)','Meipayattu (Northern)',1],['മുച്ചാൺപയറ്റ് (വടക്കൻ)','Muchanpayattu (Northern)',2],['കെട്ടുകാരി (വടക്കൻ)','Kettukari (Northern)',2]];
+const SEC={kala1:'കലാ - ദേശീയ യുവോത്സവ ഇനങ്ങൾ',kala2:'കലാ - കേരളോത്സവ ഇനങ്ങൾ',ath:'അത്‌ലറ്റിക്സ്',swim:'നീന്തൽ',game:'ഗെയിംസ്',kalari:'കളരിപ്പയറ്റ്',panja:'പഞ്ചഗുസ്തി'};
+function buildEvents(){
+ const L=[];let o=0;
+ for(const k of KALA){const [n,ml,en,t,max,min,g,cr,age]=k;L.push({id:'K'+String(n).padStart(2,'0'),no:n,ml,en,cat:'kala',sec:n<=5?'kala1':'kala2',type:t,max,min,g,crit:cr?CRIT[cr].split('|'):[],age:age||'ko',o:o++})}
+ for(const gk of ['M','W','SB','SG']){const G=AGRP[gk];ATH.forEach((a,i)=>{const w={sp:{M:'7.25 kg',W:'4 kg'},dt:{M:'2 kg',W:'1 kg'},jt:{M:'800 g',W:'600 g'}}[a[2]];const wt=w?(' ('+(G[2]=='M'?w.M:w.W)+')'):'';
+  L.push({id:`AT-${gk}-${i+1}`,ml:a[0]+wt+' - '+G[0],en:a[1]+wt+' - '+G[1],cat:'kayika',sec:'ath',type:a[2]=='relay'?'g':'i',max:a[2]=='relay'?6:1,g:G[2],age:G[3],grp:gk,relay:a[2]=='relay',o:o++})})}
+ for(const gk of ['M','W']){const G=AGRP[gk];SWIM.forEach((a,i)=>L.push({id:`SW-${gk}-${i+1}`,ml:a[0]+' - '+(gk=='M'?'പുരുഷന്മാർ':'വനിതകൾ'),en:a[1]+' - '+(gk=='M'?'Men':'Women'),cat:'kayika',sec:'swim',type:'i',max:1,g:G[2],age:'ko',o:o++}))}
+ for(const gk of ['M','W']){GAMES.forEach((a,i)=>{const mx=gk=='M'?a[3]:a[4];if(!mx)return;L.push({id:`GM-${gk}-${i+1}`,ml:a[0]+' - '+(gk=='M'?'പുരുഷന്മാർ':'വനിതകൾ'),en:a[1]+' - '+(gk=='M'?'Men':'Women'),cat:'kayika',sec:'game',type:a[2],max:mx,g:gk=='M'?'M':'F',age:'ko',two:!/ആർച്ചറി/.test(a[0]),o:o++})})}
+ for(const gk of ['M','W']){KALARI.forEach((a,i)=>L.push({id:`KL-${gk}-${i+1}`,ml:a[0]+' - '+(gk=='M'?'പുരുഷന്മാർ':'വനിതകൾ'),en:a[1]+' - '+(gk=='M'?'Men':'Women'),cat:'kayika',sec:'kalari',type:a[2]>1?'g':'i',max:a[2],g:gk=='M'?'M':'F',age:'ko',two:true,crit:CRIT.kal.split('|'),o:o++}))}
+ ['65 കി.ഗ്രാമിന് താഴെ|Below 65 kg','75 കി.ഗ്രാം|75 kg','85 കി.ഗ്രാം|85 kg','85 കി.ഗ്രാമിന് മുകളിൽ|Above 85 kg'].forEach((s,i)=>{const [m,e]=s.split('|');L.push({id:'PG-'+(i+1),ml:'പഞ്ചഗുസ്തി '+m,en:'Arm Wrestling '+e,cat:'kayika',sec:'panja',type:'i',max:1,g:'M',age:'ko',o:o++})});
+ return L;
+}
+const BASE_EVENTS=buildEvents();
+
+const UNITS_DEF=`B|Payyannur|പയ്യന്നൂർ
+B|Kalliasseri|കല്യാശ്ശേരി
+B|Taliparamba|തളിപ്പറമ്പ്
+B|Irikkur|ഇരിക്കൂർ
+B|Kannur|കണ്ണൂർ
+B|Edakkad|എടക്കാട്
+B|Thalassery|തലശ്ശേരി
+B|Kuthuparamba|കൂത്തുപറമ്പ്
+B|Panoor|പാനൂർ
+B|Iritty|ഇരിട്ടി
+B|Peravoor|പേരാവൂർ
+M|Payyannur|പയ്യന്നൂർ
+M|Taliparamba|തളിപ്പറമ്പ്
+M|Sreekandapuram|ശ്രീകണ്ഠപുരം
+M|Anthoor|ആന്തൂർ
+M|Mattannur|മട്ടന്നൂർ
+M|Iritty|ഇരിട്ടി
+M|Kuthuparamba|കൂത്തുപറമ്പ്
+M|Thalassery|തലശ്ശേരി
+M|Panoor|പാനൂർ
+C|Kannur|കണ്ണൂർ`;
+
+function borderSVG(kind){if(kind=='none')return'';const g='#b8862b',m='#7d1a36';
+ if(kind=='simple')return `<svg class="bd" viewBox="0 0 297 210"><rect x="8" y="8" width="281" height="194" fill="none" stroke="${m}" stroke-width="1.2"/><rect x="10.5" y="10.5" width="276" height="189" fill="none" stroke="${m}" stroke-width=".4"/></svg>`;
+ const corner=`<g id="cn"><path d="M0 0 C 10 2, 18 8, 22 22 C 8 18, 2 10, 0 0Z" fill="${g}" opacity=".9"/><circle cx="25" cy="25" r="2.2" fill="${m}"/><path d="M4 30 Q 14 22 30 4" stroke="${m}" stroke-width=".7" fill="none"/><path d="M8 36 Q 22 24 36 8" stroke="${g}" stroke-width=".5" fill="none"/><circle cx="6" cy="33" r="1.3" fill="${g}"/><circle cx="33" cy="6" r="1.3" fill="${g}"/></g>`;
+ if(kind=='floral')return `<svg class="bd" viewBox="0 0 297 210"><defs><pattern id="pf" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.9" fill="${g}"/><circle cx="4.5" cy="4.5" r=".8" fill="${m}"/><path d="M0 4.5 H9" stroke="${g}" stroke-width=".25"/></pattern>${corner}</defs>
+ <rect x="6" y="6" width="285" height="198" fill="none" stroke="url(#pf)" stroke-width="7"/><rect x="12" y="12" width="273" height="186" fill="none" stroke="${m}" stroke-width=".6"/>
+ <use href="#cn" transform="translate(13 13) scale(.62)"/><use href="#cn" transform="translate(284 13) scale(-.62 .62)"/><use href="#cn" transform="translate(13 197) scale(.62 -.62)"/><use href="#cn" transform="translate(284 197) scale(-.62 -.62)"/></svg>`;
+ // kasavu (default): gold band with maroon pinstripes and temple-motif strip
+ return `<svg class="bd" viewBox="0 0 297 210"><defs><pattern id="pk" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L4 1.2 L8 6Z" fill="${m}" opacity=".85"/><circle cx="4" cy="4.4" r=".7" fill="#fff6d8"/></pattern>
+ <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e3c06a"/><stop offset=".5" stop-color="#b8862b"/><stop offset="1" stop-color="#e3c06a"/></linearGradient>${corner}</defs>
+ <rect x="4" y="4" width="289" height="202" fill="none" stroke="url(#lg)" stroke-width="5"/><rect x="8.6" y="8.6" width="279.8" height="192.8" fill="none" stroke="${m}" stroke-width=".7"/>
+ <rect x="11.2" y="11.2" width="274.6" height="187.6" fill="none" stroke="url(#pk)" stroke-width="3.4"/><rect x="13.6" y="13.6" width="269.8" height="182.8" fill="none" stroke="${g}" stroke-width=".5"/>
+ <use href="#cn" transform="translate(15 15) scale(.62)"/><use href="#cn" transform="translate(282 15) scale(-.62 .62)"/><use href="#cn" transform="translate(15 195) scale(.62 -.62)"/><use href="#cn" transform="translate(282 195) scale(-.62 -.62)"/></svg>`}
+
+const EVENTS=buildEvents();
+const UNITS=UNITS_DEF.split('\n').map(l=>{const [t,en,ml]=l.split('|');return{id:t+'-'+en,t,en,ml}});
+const UT={B:['Block Panchayath','ബ്ലോക്ക് പഞ്ചായത്ത്','ബ്ലോക്ക് പഞ്ചായത്തിനെ'],M:['Municipality','നഗരസഭ','നഗരസഭയെ'],C:['Corporation','കോർപ്പറേഷൻ','കോർപ്പറേഷനെ'],G:['Grama Panchayath','ഗ്രാമപഞ്ചായത്ത്','ഗ്രാമപഞ്ചായത്തിനെ']};
+const TITLES={kt:['Kalathilakam','കലാതിലകം'],kp:['Kalaprathibha','കലാപ്രതിഭ'],kym:['Kayika Prathibha (Men)','കായിക പ്രതിഭ (പുരുഷൻ)'],kyw:['Kayika Prathibha (Women)','കായിക പ്രതിഭ (വനിത)'],kysb:['Kayika Prathibha (Senior Boys)','കായിക പ്രതിഭ (സീനിയർ ആൺകുട്ടികൾ)'],kysg:['Kayika Prathibha (Senior Girls)','കായിക പ്രതിഭ (സീനിയർ പെൺകുട്ടികൾ)'],ba:['Best Actor','മികച്ച നടൻ'],bs:['Best Actress','മികച്ച നടി']};
+const DEF={distEn:'Kannur',distMl:'കണ്ണൂർ',level:'District',dateFrom:'2026-12-20',dateTo:'2026-12-22',venueEn:'Govt. VHSS & Govt. HSS (Boys), Cherukunnu',venueMl:'ചെറുകുന്ന് ഗവ. വി.എച്ച്.എസ്.എസ്, ഗവ. ബോയ്സ് എച്ച്.എസ്.എസ്',place:'Cherukunnu',
+ s1:'Adv. Binoy Kurian',s1d:'Chairman, Organising Committee\nPresident, District Panchayath',s2:'Prasad P.T.',s2d:'General Convener, Organising Committee\nSecretary, District Panchayath',
+ lang:'en',border:'kasavu',certDate:'2026-12-22',showNo:true,showChest:true,emblem:'',logo:'',sig1img:'',sig2img:'',useS1:true,useS2:true};
+let S={settings:{...DEF},certs:{},users:{}},DB=null,DL=null,cloud=false,usersReady=true,usersErr='';const LS='ko-cert-2026';
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){S.certs=d.certs||{};S.users=d.users||{};S.settings={...DEF,...d.settings}}}catch(e){}}
+function saveLocal(){if(cloud)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('സൂക്ഷിക്കാൻ കഴിഞ്ഞില്ല — ബാക്കപ്പ് എടുക്കുക')}}
+const wq={};const cw=(p,d)=>{const q=(wq[p]||Promise.resolve()).then(()=>d===null?DB.doc(p).delete():DB.doc(p).set(d)).catch(e=>toast('സേവ് പരാജയം: '+(e&&e.code||e)));wq[p]=q;return q};
+async function put(o){S.certs={...S.certs,[o.id]:o};if(cloud)await cw('certs/'+o.id,clone(o));else saveLocal()}
+async function del(id){const c={...S.certs};delete c[id];S.certs=c;if(cloud)await cw('certs/'+id,null);else saveLocal()}
+async function putUser(o){S.users={...S.users,[o.id]:o};if(cloud)await cw('users/'+o.id,clone(o));else saveLocal()}
+async function delUser(id){const u={...S.users};delete u[id];S.users=u;if(cloud)await cw('users/'+id,null);else saveLocal()}
+async function putSet(o){S.settings={...S.settings,...o};if(cloud)await cw('meta/settings',clone(S.settings));else saveLocal()}
+let busy=false;const remote=()=>{if(!busy)render()};
+async function initCloud(){try{if(!window.claude||!window.claude.use)return;DL=await window.claude.use('downloads');const db=await window.claude.use('db');if(!db)return;DB=db;cloud=true;S.certs={};S.users={};usersReady=false;
+ DB.collection('users').onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=clone(d.data()));S.users=m;const first=!usersReady;usersReady=true;first?render():remote()},e=>{usersErr='ഉപയോക്തൃ വിവരം ലോഡ് ചെയ്യാനായില്ല: '+e.code;render()});$('#mode').textContent='പങ്കിട്ട ഡാറ്റാബേസ് — ലോഡ് ചെയ്യുന്നു…';
+ const tm=setTimeout(()=>$('#mode').textContent='ഡാറ്റാബേസ് ലഭ്യമല്ല',10000);
+ DB.doc('meta/settings').onSnapshot(d=>{clearTimeout(tm);if(d.exists)S.settings={...DEF,...clone(d.data())};$('#mode').textContent='പങ്കിട്ട ഡാറ്റാബേസ്';remote()},e=>$('#mode').textContent='പിശക്: '+e.code);
+ DB.collection('certs').onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=clone(d.data()));S.certs=m;remote()},e=>toast('certs: '+e.code));render()}catch(e){}}
+
+/* ---------- certificate ---------- */
+const ORD={1:['First','ഒന്നാം'],2:['Second','രണ്ടാം'],3:['Third','മൂന്നാം']};
+const unitOf=c=>{const u=UNITS.find(x=>x.id==c.unit);return u?{en:u.en,ml:u.ml,t:u.t}:{en:c.unitText||'',ml:c.unitTextMl||c.unitText||'',t:c.unitType||''}};
+const evOf=c=>{const e=EVENTS.find(x=>x.id==c.ev);return e?{en:e.en,ml:e.ml}:{en:c.evText||'',ml:c.evTextMl||c.evText||''}};
+const CERT_CSS=`@page{size:A4 landscape;margin:0}body{margin:0}.cert{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;background:#fff;font-family:"EB Garamond",Georgia,serif;color:#1d1b1e;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cert:last-child{page-break-after:auto}
+.cert .bd{position:absolute;inset:0;width:100%;height:100%}.cert .in{position:absolute;inset:19mm 30mm 44mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cert .gov{font:600 11pt Cinzel,serif;letter-spacing:.06em;margin-top:2mm}.cert .bd1{font:800 19pt Cinzel,serif;color:#7d1a36;letter-spacing:.03em}.cert .bd2{font:600 13pt Cinzel,serif}
+.cert .ko{font:800 30pt Cinzel,serif;color:#7d1a36;margin-top:1mm;letter-spacing:.04em}.cert .ct{font:36pt UnifrakturMaguntia,serif;margin:-1mm 0 2mm}
+.cert .tx{margin:auto 0;font:italic 16pt/1.85 "EB Garamond",serif;max-width:235mm;text-align:justify;text-align-last:center}.cert .tx b{font-style:normal;font-weight:600;border-bottom:1px dotted #555;padding:0 2mm}
+.cert .ml{font:13.5pt/2.05 "Noto Serif Malayalam",serif}.cert .ml b{font-weight:700}
+.cert .ft{position:absolute;left:34mm;right:34mm;bottom:22mm;display:flex;justify-content:space-between;align-items:flex-end;font:11pt Arial,sans-serif}
+.cert .sg{text-align:center;min-width:62mm}.cert .sg img{height:14mm;display:block;margin:0 auto}.cert .sg b{display:block;font-size:11.5pt}.cert .sg span{white-space:pre-line;font-size:9.5pt}
+.cert .lg{position:absolute;top:18mm;right:30mm;height:22mm}.cert .no{position:absolute;top:13mm;right:24mm;font:9pt Arial,sans-serif;color:#444}.cert .em{height:20mm;margin-bottom:1mm}`;
+function certHTML(c,s,n){const u=unitOf(c),e=evOf(c),ut=UT[u.t]||['',''],lv=s.level||'District',lvMl={District:'ജില്ലാതല',Block:'ബ്ലോക്ക്തല',Municipality:'നഗരസഭാതല',Grama:'ഗ്രാമപഞ്ചായത്ത്തല'}[lv]||'';
+ const r=c.res,tt=TITLES[c.title]||[c.titleText||'',c.titleText||''];
+ let en,ml;
+ if(r=='title'){en=`and has secured the title <b>${esc(tt[0])}</b>`;ml=`<b>${esc(tt[1])}</b> പട്ടം നേടിയ`}
+ else if(ORD[r]){en=`and has secured <b>${ORD[r][0]} Place</b>${c.grade?` with <b>${esc(c.grade)} Grade</b>`:''} in <b>${esc(e.en)}</b>`;ml=`<b>${esc(e.ml)}</b> ഇനത്തിൽ <b>${ORD[r][1]} സ്ഥാനം</b>${c.grade?`, <b>${esc(c.grade)} ഗ്രേഡ്</b>`:''} നേടിയ`}
+ else if(c.grade){en=`and has secured <b>${esc(c.grade)} Grade</b> in <b>${esc(e.en)}</b>`;ml=`<b>${esc(e.ml)}</b> ഇനത്തിൽ <b>${esc(c.grade)} ഗ്രേഡ്</b> നേടിയ`}
+ else{en=`in <b>${esc(e.en)}</b>`;ml=`<b>${esc(e.ml)}</b> ഇനത്തിൽ പങ്കെടുത്ത`}
+ const team=c.team?` (Team: ${esc(c.team)})`:'';
+ const body=s.lang=='ml'?`<div class="tx ml">${dmy(s.dateFrom)} മുതൽ ${dmy(s.dateTo)} വരെ <b>${esc(s.venueMl)}</b> ൽ നടന്ന <b>${esc(s.distMl)}</b> ${lvMl} കേരളോത്സവം 2026 ൽ <b>${esc(u.ml)} ${ut[2]||''}</b> പ്രതിനിധീകരിച്ച് ${ml} <b>${esc(c.nameMl||c.name)}</b> ന് ഈ സാക്ഷ്യപത്രം നൽകുന്നു.</div>`
+  :`<div class="tx">This is to certify that ${esc(c.sal||'')} <b>${esc(c.name)}</b> of <b>${esc(u.en)}</b> ${ut[0]} has participated in the <b>${esc(lv)} Level</b> Keralotsavam 2026 held at <b>${esc(s.venueEn)}</b> from <b>${dmy(s.dateFrom)}</b> to <b>${dmy(s.dateTo)}</b> ${en}${team}.</div>`;
+ const sg=(on,nm,d,img)=>on?`<div class="sg">${img?`<img src="${esc(img)}" alt="">`:'<div style="height:14mm"></div>'}<b>${esc(nm)}</b><span>${esc(d)}</span></div>`:'<div></div>';
+ const pre=s.border=='none';
+ return `<div class="cert">${pre?'':borderSVG(s.border)}${s.logo&&!pre?`<img class="lg" src="${esc(s.logo)}" alt="">`:''}<div class="no">${s.showNo?'No. KO26/'+esc((s.distEn||'').slice(0,3).toUpperCase())+'/'+String(n).padStart(4,'0'):''}${s.showChest&&c.chest?' &nbsp; Chest No. '+esc(c.chest):''}</div>
+ <div class="in">${pre?'<div style="height:70mm"></div>':`${s.emblem?`<img class="em" src="${esc(s.emblem)}" alt="">`:''}<div class="gov">GOVERNMENT OF KERALA</div><div class="bd1">KERALA STATE YOUTH WELFARE BOARD</div><div class="bd2">${esc(s.distEn)} District Panchayath</div><div class="ko">KERALOTSAVAM 2026</div><div class="ct">${s.lang=='ml'?'<span style="font:700 26pt \'Noto Serif Malayalam\'">സാക്ഷ്യപത്രം</span>':'Certificate'}</div>`}${body}</div>
+ <div class="ft"><div>Place : ${esc(s.place)}<br>Date : ${dmy(s.certDate)}</div>${sg(s.useS1,s.s1,s.s1d,s.sig1img)}${sg(s.useS2,s.s2,s.s2d,s.sig2img)}</div></div>`}
+const FONTS='<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@400;700&family=Cinzel:wght@600;800&family=UnifrakturMaguntia&family=EB+Garamond:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">';
+const shell=(inner,auto)=>`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Keralotsavam Certificates</title>${FONTS}<style>${CERT_CSS}@media print{.np{display:none}}</style></head><body>${auto?`<div class="np" style="padding:10px;background:#fff4e0;font:14px sans-serif">Print settings: A4 · Landscape · Margins: None · Background graphics: ON. <button onclick="print()">Print</button></div>`:''}${inner}${auto?`<script>window.addEventListener('load',()=>setTimeout(()=>{try{print()}catch(e){}},1200))<\/script>`:''}</body></html>`;
+function preview(box,c,n){box.innerHTML='';if(!c){box.innerHTML='<p class="muted" style="padding:20px">വിവരങ്ങൾ നൽകുമ്പോൾ പ്രിവ്യൂ ഇവിടെ കാണാം</p>';return}const fr=document.createElement('iframe');box.appendChild(fr);fr.srcdoc=shell(certHTML(c,S.settings,n||1),false);const fit=()=>fr.style.transform='scale('+(box.clientWidth/fr.offsetWidth)+')';fit();new ResizeObserver(fit).observe(box)}
+const embedded=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+async function printCerts(list){if(!list.length){toast('സർട്ടിഫിക്കറ്റുകൾ തിരഞ്ഞെടുത്തിട്ടില്ല');return}
+ const all=Object.values(S.certs).sort(sorter);const html=shell(list.map(c=>certHTML(c,S.settings,all.indexOf(c)+1)).join(''),true);
+ if(!embedded){const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);f.srcdoc=html.replace(/<script>[\s\S]*?<\/script>/,'');f.onload=()=>setTimeout(()=>{try{f.contentWindow.print()}catch(e){}},900);toast(list.length+' സർട്ടിഫിക്കറ്റുകൾ പ്രിന്റിലേക്ക്');for(const c of list)if(!c.printed)put({...c,printed:new Date().toISOString()});return}
+ const name='Certificates_'+list.length+'_'+new Date().toISOString().slice(0,16).replace(/[T:]/g,'-')+'.html';
+ let ok=false;if(DL){try{await DL.save({filename:name,data:html});ok=true}catch(e){toast('ഡൗൺലോഡ് നിരസിച്ചു')}}
+ else{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();ok=true}catch(e){}}
+ if(ok){openDlg(`<h2>ഫയൽ ഡൗൺലോഡ് ആയി</h2><p><b>${esc(name)}</b> തുറക്കുക — പ്രിന്റ് വിൻഡോ സ്വയം വരും.</p><p class="muted">പ്രിന്റ് ക്രമീകരണം: A4 · Landscape · Margins: None · Background graphics: ON (ബോർഡർ നിറം വരാൻ).</p><div class="row end"><button id="dk">ശരി</button></div>`);$('#dk').onclick=closeDlg;for(const c of list)if(!c.printed)await put({...c,printed:new Date().toISOString()})}}
+function openDlg(h){$('#dlg').innerHTML=h;$('#ov').classList.add('on')}function closeDlg(){$('#ov').classList.remove('on')}
+function ask(m){return new Promise(r=>{openDlg(`<h2>${esc(m)}</h2><div class="row end"><button class="g" id="an">വേണ്ട</button><button class="r" id="ay">ശരി</button></div>`);$('#an').onclick=()=>{closeDlg();r(false)};$('#ay').onclick=()=>{closeDlg();r(true)}})}
+
+/* ---------- options ---------- */
+const evOpts=v=>`<option value="">— ഇനം തിരഞ്ഞെടുക്കുക —</option>`+Object.entries(SEC).map(([k,t])=>`<optgroup label="${t}">${EVENTS.filter(e=>e.sec==k).map(e=>`<option value="${e.id}" ${e.id==v?'selected':''}>${esc(e.ml)}</option>`).join('')}</optgroup>`).join('')+`<option value="_other" ${v=='_other'?'selected':''}>മറ്റൊരു ഇനം (ടൈപ്പ് ചെയ്യുക)</option>`;
+const unitOpts=v=>`<option value="">— യൂണിറ്റ് —</option>`+['B','M','C'].map(t=>`<optgroup label="${UT[t][1]}">${UNITS.filter(u=>u.t==t).map(u=>`<option value="${u.id}" ${u.id==v?'selected':''}>${esc(u.ml)} ${UT[t][1]}</option>`).join('')}</optgroup>`).join('')+`<option value="_other" ${v=='_other'?'selected':''}>മറ്റൊന്ന് (ടൈപ്പ് ചെയ്യുക)</option>`;
+const resTxt=c=>c.res=='title'?(TITLES[c.title]||[c.titleText])[1]||c.titleText:ORD[c.res]?ORD[c.res][1]+' സ്ഥാനം'+(c.grade?' · '+c.grade:''):c.grade?c.grade+' ഗ്രേഡ്':'പങ്കാളിത്തം';
+const sorter=(a,b)=>(a.created||'').localeCompare(b.created||'');
+
+/* ---------- login ---------- */
+function sha256js(bytes){const K=[],H=[];let n=2,c=0;const fr=x=>(x-Math.floor(x))*4294967296|0;
+ while(c<64){let p=true;for(let i=2;i*i<=n;i++)if(n%i==0){p=false;break}if(p){if(c<8)H[c]=fr(Math.pow(n,1/2));K[c++]=fr(Math.pow(n,1/3))}n++}
+ const l=bytes.length,m=new Uint8Array(((l+9+63)>>6)<<6);m.set(bytes);m[l]=0x80;const dv=new DataView(m.buffer);dv.setUint32(m.length-4,(l*8)>>>0);dv.setUint32(m.length-8,Math.floor(l/536870912));
+ const W=new Array(64),r=(x,k)=>x>>>k|x<<(32-k);
+ for(let o=0;o<m.length;o+=64){for(let i=0;i<16;i++)W[i]=dv.getUint32(o+i*4)|0;for(let i=16;i<64;i++){const a=W[i-15],b=W[i-2];W[i]=(W[i-16]+(r(a,7)^r(a,18)^a>>>3)+W[i-7]+(r(b,17)^r(b,19)^b>>>10))|0}
+  let [a,b,c2,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+W[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c2)^(b&c2)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c2;c2=b;b=a;a=(t1+t2)|0}
+  [a,b,c2,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)|0)}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+async function hash(pw,salt){const d=new TextEncoder().encode(salt+'|'+pw);try{if(crypto.subtle){const b=await crypto.subtle.digest('SHA-256',d);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}return sha256js(d)}
+const SK='ko-cert-session',ADMIN_TABS=['setup','data','users'],now=()=>new Date().toISOString();
+let SESSION=(()=>{try{return sessionStorage.getItem(SK)}catch(e){return null}})(),fails=0,lockUntil=0,lastAct=Date.now();
+const me=()=>{const u=SESSION&&S.users[SESSION];return u&&u.active!==false?u:null};
+const isAdmin=()=>me()?.role=='admin';
+const pwCheck=(pw,pw2)=>!pw||pw.length<6?'Password കുറഞ്ഞത് 6 അക്ഷരം വേണം':pw!==pw2?'രണ്ട് Password-ഉം ഒരുപോലെയല്ല':'';
+const idCheck=id=>!/^[a-z0-9_-]{3,30}$/.test(id)?'User ID: 3–30 അക്ഷരം (a-z, 0-9, _ -) മാത്രം, സ്പേസ് പാടില്ല':S.users[id]?'ഈ User ID നിലവിലുണ്ട്':'';
+async function newUser(id,name,role,pw){const salt=uid()+uid()+uid();await putUser({id,name:String(name||'').trim(),role,salt,hash:await hash(pw,salt),active:true,created:now(),by:me()?.id||''})}
+function login(id){SESSION=id;try{sessionStorage.setItem(SK,id)}catch(e){}tab='entry';editId=null;draft=null;busy=false;lastAct=Date.now();render()}
+function logout(){SESSION=null;try{sessionStorage.removeItem(SK)}catch(e){}editId=null;draft=null;busy=false;closeDlg();render()}
+['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>lastAct=Date.now(),true));
+setInterval(()=>{if(me()&&Date.now()-lastAct>30*60000){logout();toast('30 മിനിറ്റ് പ്രവർത്തനമില്ല — ലോഗൗട്ട് ആയി')}},60000);
+function authView(){const first=!Object.keys(S.users).length;$('#tabs').hidden=true;$('#who').innerHTML='';
+ $('#view').innerHTML=`<form class="card login" id="lf"><h2>${first?'ആദ്യ അഡ്മിൻ അക്കൗണ്ട് ഉണ്ടാക്കുക':'ലോഗിൻ ചെയ്യുക'}</h2>
+ ${first?'<p class="muted">ഇതുവരെ ഉപയോക്താക്കളില്ല. ഈ അക്കൗണ്ട് അഡ്മിൻ ആയിരിക്കും — മറ്റുള്ളവർക്ക് User ID / Password നൽകുന്നത് അഡ്മിൻ ആണ്.</p>':''}
+ <div class="f">${first?'<div><label>പേര്</label><input name="name" required></div>':''}
+ <div><label>User ID</label><input name="id" required autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+ <div><label>Password</label><input name="pw" type="password" required autocomplete="${first?'new-password':'current-password'}"></div>
+ ${first?'<div><label>Password വീണ്ടും</label><input name="pw2" type="password" required autocomplete="new-password"></div>':''}</div>
+ <div id="lerr" class="err" role="alert"></div><button class="big" style="width:100%;justify-content:center;margin-top:8px">${first?'ഉണ്ടാക്കി ലോഗിൻ ചെയ്യുക':'ലോഗിൻ'}</button>
+ ${first?'':'<p class="muted" style="margin-bottom:0">Password മറന്നാൽ അഡ്മിനെ ബന്ധപ്പെടുക.</p>'}</form>`;
+ $('#lf [name=' + (first?'name':'id') + ']').focus();
+ $('#lf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),id=String(f.id||'').trim().toLowerCase(),err=m=>$('#lerr').textContent=m;
+  if(first){if(Object.keys(S.users).length)return render();const v=idCheck(id)||pwCheck(f.pw,f.pw2);if(v)return err(v);await newUser(id,f.name,'admin',f.pw);login(id);return}
+  if(Date.now()<lockUntil)return err('പല തവണ തെറ്റി — '+Math.ceil((lockUntil-Date.now())/1000)+' സെക്കൻഡ് കഴിഞ്ഞ് ശ്രമിക്കുക');
+  const u=S.users[id],ok=!!u&&await hash(f.pw||'',u.salt)===u.hash;
+  if(!ok){if(++fails>=5){fails=0;lockUntil=Date.now()+60000;return err('5 തവണ തെറ്റി — 1 മിനിറ്റ് കാത്തിരിക്കുക')}return err('User ID അല്ലെങ്കിൽ Password തെറ്റാണ്')}
+  if(u.active===false)return err('ഈ അക്കൗണ്ട് നിർത്തിവച്ചിരിക്കുന്നു — അഡ്മിനെ ബന്ധപ്പെടുക');
+  fails=0;await putUser({...u,lastLogin:now()});login(id)}}
+function pwDialog(title,needOld,onSave){openDlg(`<h2>${esc(title)}</h2><form id="pwf"><div class="f" style="grid-template-columns:1fr">${needOld?'<div><label>ഇപ്പോഴത്തെ Password</label><input name="o" type="password" required autocomplete="current-password"></div>':''}
+ <div><label>പുതിയ Password</label><input name="n" type="password" required autocomplete="new-password"></div><div><label>പുതിയ Password വീണ്ടും</label><input name="n2" type="password" required autocomplete="new-password"></div></div>
+ <div id="pwerr" class="err"></div><div class="row end"><button type="button" class="g" id="pwc">റദ്ദാക്കുക</button><button>സേവ്</button></div></form>`);
+ $('#pwf input').focus();$('#pwc').onclick=closeDlg;
+ $('#pwf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const m=await onSave(f)||pwCheck(f.n,f.n2);if(m)return $('#pwerr').textContent=m;closeDlg()}}
+const setPw=async(u,pw)=>{const salt=uid()+uid()+uid();await putUser({...u,salt,hash:await hash(pw,salt)})};
+function changeMyPw(){const u=me();pwDialog('എന്റെ Password മാറ്റുക',true,async f=>{if(await hash(f.o,u.salt)!==u.hash)return'ഇപ്പോഴത്തെ Password തെറ്റാണ്';if(pwCheck(f.n,f.n2))return'';await setPw(u,f.n);toast('Password മാറ്റി')})}
+
+/* ---------- views ---------- */
+let tab='entry',editId=null,draft=null;const F={q:'',res:'',unit:'',pr:''};
+function render(){$('#hsub').textContent=S.settings.distMl+' ജില്ലാ പഞ്ചായത്ത് · '+S.settings.level+' Level';if(!cloud)$('#mode').textContent='ഈ ബ്രൗസറിൽ സൂക്ഷിക്കുന്നു — ബാക്കപ്പ് എടുക്കുക';
+ if(!usersReady){$('#tabs').hidden=true;$('#who').innerHTML='';$('#view').innerHTML=`<p class="${usersErr?'err':'muted'}" style="text-align:center;margin-top:10vh">${esc(usersErr||'ലോഡ് ചെയ്യുന്നു…')}</p>`;return}
+ const u=me();if(!u){authView();return}
+ const adm=u.role=='admin';$('#tabs').hidden=false;if(!adm&&ADMIN_TABS.includes(tab))tab='entry';
+ $$('#tabs button').forEach(b=>{b.hidden=!adm&&ADMIN_TABS.includes(b.dataset.t);b.classList.toggle('on',b.dataset.t==tab)});
+ $('#who').innerHTML=`<span>👤 ${esc(u.name||u.id)} · ${adm?'അഡ്മിൻ':'ഓപ്പറേറ്റർ'}</span><button class="hb" id="chpw">Password മാറ്റുക</button><button class="hb" id="lo">ലോഗൗട്ട്</button>`;
+ $('#chpw').onclick=changeMyPw;$('#lo').onclick=logout;
+ $('#view').innerHTML=V[tab]();B[tab]&&B[tab]()}
+$$('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;busy=false;render()});
+const V={},B={};
+V.entry=()=>{const c=draft||(editId?clone(S.certs[editId]):{res:'1',sal:'Shri',grade:'A',unit:'',ev:''});draft=c;const n=Object.keys(S.certs).length;
+ return `<div class="two"><div><div class="card" style="padding:10px"><div class="pv" id="pv"></div></div><p class="muted">പ്രിവ്യൂ — ഓരോ മാറ്റവും ഉടൻ കാണാം. ഇതുവരെ ${n} സർട്ടിഫിക്കറ്റുകൾ ചേർത്തു.</p></div>
+ <form class="card" id="ef"><h2>${editId?'തിരുത്തുക':'പുതിയ സർട്ടിഫിക്കറ്റ്'}</h2><div class="f">
+ <div><label>സംബോധന</label><select name="sal">${['Shri','Smt','Kum'].map(x=>`<option ${c.sal==x?'selected':''}>${x}</option>`).join('')}</select></div><div><label>ചെസ്റ്റ് നമ്പർ</label><input name="chest" value="${esc(c.chest)}"></div>
+ <div class="w2"><label>പേര് (ഇംഗ്ലീഷിൽ — സർട്ടിഫിക്കറ്റിൽ വരുന്നത് പോലെ)</label><input name="name" required value="${esc(c.name)}"></div>
+ <div class="w2"><label>പേര് മലയാളത്തിൽ (മലയാളം സർട്ടിഫിക്കറ്റിന് മാത്രം)</label><input name="nameMl" value="${esc(c.nameMl)}"></div>
+ <div class="w2"><label>യൂണിറ്റ്</label><select name="unit">${unitOpts(c.unit)}</select></div>
+ ${c.unit=='_other'?`<div><label>യൂണിറ്റ് പേര് (English)</label><input name="unitText" value="${esc(c.unitText)}"></div><div><label>മലയാളം</label><input name="unitTextMl" value="${esc(c.unitTextMl)}"></div><div><label>തരം</label><select name="unitType">${Object.entries(UT).map(([k,v])=>`<option value="${k}" ${c.unitType==k?'selected':''}>${v[1]}</option>`).join('')}</select></div>`:''}
+ <div class="w2"><label>ഫലം</label><div class="chips">${[['1','ഒന്നാം സ്ഥാനം'],['2','രണ്ടാം സ്ഥാനം'],['3','മൂന്നാം സ്ഥാനം'],['grade','ഗ്രേഡ് മാത്രം'],['part','പങ്കാളിത്തം'],['title','പ്രതിഭാ പട്ടം']].map(([k,t])=>`<label><input type="radio" name="res" value="${k}" ${c.res==k?'checked':''}>${t}</label>`).join('')}</div></div>
+ ${c.res=='title'?`<div class="w2"><label>പട്ടം</label><select name="title">${Object.entries(TITLES).map(([k,v])=>`<option value="${k}" ${c.title==k?'selected':''}>${v[1]}</option>`).join('')}</select></div>`:`
+ <div class="w2"><label>ഇനം</label><select name="ev">${evOpts(c.ev)}</select></div>
+ ${c.ev=='_other'?`<div><label>ഇനം (English)</label><input name="evText" value="${esc(c.evText)}"></div><div><label>ഇനം (മലയാളം)</label><input name="evTextMl" value="${esc(c.evTextMl)}"></div>`:''}
+ ${c.res!='part'?`<div><label>ഗ്രേഡ്</label><select name="grade">${['','A','B','C'].map(g=>`<option value="${g}" ${c.grade==g?'selected':''}>${g||'ഗ്രേഡ് ഇല്ല (കായികം)'}</option>`).join('')}</select></div>`:''}
+ <div><label>ടീം പേര് (ഗ്രൂപ്പ് ഇനം, ഐച്ഛികം)</label><input name="team" value="${esc(c.team)}"></div>`}</div>
+ <div id="eerr" class="err"></div><div class="row end">${editId?'<button type="button" class="g" id="ecan">റദ്ദാക്കുക</button>':''}<button type="button" class="g" id="eprint">ഇത് ഇപ്പോൾ പ്രിന്റ്</button><button>${editId?'സേവ്':'ചേർക്കുക'}</button></div>
+ <p class="muted">"ചേർക്കുക" അമർത്തിയാൽ യൂണിറ്റും ഇനവും നിലനിർത്തി അടുത്ത ആളെ ചേർക്കാം.</p></form></div>${listHTML(true)}`};
+function readForm(){const f=$('#ef');const o={...draft};new FormData(f).forEach((v,k)=>o[k]=v);return o}
+function valid(o){const e=[];if(!o.name?.trim())e.push('പേര് നൽകുക');if(!o.unit)e.push('യൂണിറ്റ് തിരഞ്ഞെടുക്കുക');if(o.unit=='_other'&&!o.unitText)e.push('യൂണിറ്റ് പേര് നൽകുക');if(o.res!='title'&&!o.ev)e.push('ഇനം തിരഞ്ഞെടുക്കുക');if(o.ev=='_other'&&!o.evText)e.push('ഇനത്തിന്റെ പേര് നൽകുക');return e}
+B.entry=()=>{const f=$('#ef');const pv=()=>preview($('#pv'),draft.name?draft:{...draft,name:'Name of Participant'},Object.keys(S.certs).length+1);pv();
+ f.addEventListener('input',e=>{busy=true;draft=readForm();if(['unit','ev','res'].includes(e.target.name)){render();return}pv()});f.addEventListener('change',e=>{if(e.target.name=='unit'||e.target.name=='ev'||e.target.name=='res'){draft=readForm();render()}});
+ const ec=$('#ecan');if(ec)ec.onclick=()=>{editId=null;draft=null;busy=false;render()};
+ $('#eprint').onclick=async()=>{const o=readForm();const e=valid(o);if(e.length){$('#eerr').textContent=e.join(' · ');return}const id=editId||uid();const rec={...o,id,created:o.created||new Date().toISOString(),by:o.by||me().id};await put(rec);printCerts([S.certs[id]]);editId=null;draft={...rec,id:undefined,name:'',nameMl:'',chest:'',created:undefined,printed:undefined,by:undefined};busy=false;render()};
+ f.onsubmit=async ev=>{ev.preventDefault();const o=readForm();const e=valid(o);if(e.length){$('#eerr').textContent=e.join(' · ');return}
+  await put({...o,id:editId||uid(),created:o.created||new Date().toISOString(),by:o.by||me().id});toast(editId?'സേവ് ചെയ്തു':'ചേർത്തു: '+o.name);
+  draft=editId?null:{sal:o.sal,res:o.res,grade:o.grade,unit:o.unit,unitText:o.unitText,unitTextMl:o.unitTextMl,unitType:o.unitType,ev:o.ev,evText:o.evText,evTextMl:o.evTextMl,title:o.title};editId=null;busy=false;render();setTimeout(()=>$('#ef [name=name]')?.focus(),50)};
+ bindList()};
+function filtered(){const q=F.q.toLowerCase();return Object.values(S.certs).sort(sorter).filter(c=>(!q||(c.name+' '+(c.chest||'')+' '+evOf(c).ml+' '+evOf(c).en).toLowerCase().includes(q))&&(!F.unit||c.unit==F.unit)&&(!F.res||(F.res=='merit'?ORD[c.res]:F.res=='other'?!ORD[c.res]:true))&&(!F.pr||(F.pr=='no'?!c.printed:!!c.printed)))}
+function listHTML(compact){const L=filtered();return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">ചേർത്ത സർട്ടിഫിക്കറ്റുകൾ (${L.length})</h2>
+ <div class="row"><input id="fq" placeholder="പേര് / ചെസ്റ്റ് / ഇനം തിരയുക" value="${esc(F.q)}" style="width:220px"><select id="fu" style="width:auto">${unitOpts(F.unit).replace('— യൂണിറ്റ് —','എല്ലാ യൂണിറ്റും')}</select>
+ <select id="fr" style="width:auto"><option value="">എല്ലാം</option><option value="merit" ${F.res=='merit'?'selected':''}>1,2,3 സ്ഥാനം</option><option value="other" ${F.res=='other'?'selected':''}>ഗ്രേഡ്/പങ്കാളിത്തം/പട്ടം</option></select>
+ <select id="fp" style="width:auto"><option value="">പ്രിന്റ് നില: എല്ലാം</option><option value="no" ${F.pr=='no'?'selected':''}>പ്രിന്റ് ചെയ്യാത്തവ</option><option value="yes" ${F.pr=='yes'?'selected':''}>പ്രിന്റ് ചെയ്തവ</option></select></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th><input type="checkbox" id="sa" style="width:auto;min-height:0"></th><th>നം.</th><th>പേര്</th><th>യൂണിറ്റ്</th><th>ഇനം</th><th>ഫലം</th><th>പ്രിന്റ്</th><th></th></tr></thead><tbody>
+ ${(()=>{const all=Object.values(S.certs).sort(sorter);return L.slice(0,compact?50:2000).map(c=>`<tr><td><input type="checkbox" class="sel" value="${esc(c.id)}" style="width:auto;min-height:0"></td><td>${all.indexOf(c)+1}</td><td><b>${esc(c.name)}</b>${c.chest?` <span class="muted">(${esc(c.chest)})</span>`:''}</td><td>${esc(unitOf(c).ml)}</td><td>${esc(c.res=='title'?'—':evOf(c).ml)}</td><td>${esc(resTxt(c))}</td><td>${c.printed?'✓ '+new Date(c.printed).toLocaleDateString('en-IN'):'<span class="muted">ഇല്ല</span>'}</td>
+ <td class="row"><button class="s g" data-ed="${esc(c.id)}">തിരുത്ത്</button><button class="s y" data-pr="${esc(c.id)}">പ്രിന്റ്</button>${isAdmin()?`<button class="s r" data-dl="${esc(c.id)}">✕</button>`:''}</td></tr>`).join('')})()||'<tr><td colspan="8" class="muted">ഒന്നും ചേർത്തിട്ടില്ല.</td></tr>'}</tbody></table>${compact&&L.length>50?'<p class="muted">ആദ്യ 50 എണ്ണം മാത്രം കാണിക്കുന്നു — മുഴുവൻ ലിസ്റ്റിന് "3. പ്രിന്റ് ചെയ്യുക" ടാബ്.</p>':''}</div>
+ <div class="row" style="margin-top:10px"><button class="y" id="psel">തിരഞ്ഞെടുത്തവ പ്രിന്റ്</button><button class="g" id="pfil">ഈ ലിസ്റ്റിലെ എല്ലാം (${L.length}) പ്രിന്റ്</button>${isAdmin()?'<button class="g r" id="dsel" style="color:#fff">തിരഞ്ഞെടുത്തവ നീക്കം</button>':''}</div></div>`}
+function bindList(){const q=$('#fq');q.oninput=()=>{F.q=q.value;clearTimeout(q._t);q._t=setTimeout(()=>{render();const n=$('#fq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},350)};
+ $('#fu').onchange=e=>{F.unit=e.target.value;render()};$('#fr').onchange=e=>{F.res=e.target.value;render()};$('#fp').onchange=e=>{F.pr=e.target.value;render()};
+ $('#sa').onchange=e=>$$('.sel').forEach(x=>x.checked=e.target.checked);
+ const sel=()=>$$('.sel:checked').map(x=>S.certs[x.value]).filter(Boolean);
+ $('#psel').onclick=()=>printCerts(sel());$('#pfil').onclick=()=>printCerts(filtered());
+ if($('#dsel'))$('#dsel').onclick=async()=>{const L=sel();if(!L.length)return toast('ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ല');if(await ask(L.length+' എണ്ണം നീക്കം ചെയ്യട്ടെ?')){for(const c of L)await del(c.id);render()}};
+ $$('[data-ed]').forEach(b=>b.onclick=()=>{editId=b.dataset.ed;draft=null;tab='entry';render();scrollTo(0,0)});
+ $$('[data-pr]').forEach(b=>b.onclick=()=>printCerts([S.certs[b.dataset.pr]]));
+ $$('[data-dl]').forEach(b=>b.onclick=async()=>{if(await ask('നീക്കം ചെയ്യട്ടെ?')){await del(b.dataset.dl);render()}})}
+V.print=()=>`<div class="card"><h2>പ്രിന്റ് ചെയ്യാനുള്ള രീതി</h2><p style="margin:0">ഫിൽട്ടർ ഉപയോഗിച്ച് (ഉദാ: ഒരു യൂണിറ്റ്, പ്രിന്റ് ചെയ്യാത്തവ) ലിസ്റ്റ് ചുരുക്കി "ഈ ലിസ്റ്റിലെ എല്ലാം" അമർത്തുക. ${embedded?'ഒരു .html ഫയൽ ഡൗൺലോഡ് ആകും — അത് തുറന്നാൽ പ്രിന്റ് വിൻഡോ വരും.':''} പ്രിന്ററിൽ: <b>A4 · Landscape · Margins: None · Background graphics: ON</b>. പ്രീ-പ്രിന്റഡ് പേപ്പറിന് "ക്രമീകരണങ്ങൾ" → ബോർഡർ "ഇല്ല".</p></div>${listHTML(false)}`;
+B.print=bindList;
+V.paste=()=>`<div class="card"><h2>Excel / Google Sheet-ൽ നിന്ന് ഒന്നിച്ച് ചേർക്കുക</h2>
+ <p>Excel-ൽ ഈ ക്രമത്തിൽ കോളങ്ങൾ തയ്യാറാക്കി, വരികൾ കോപ്പി ചെയ്ത് താഴെ പേസ്റ്റ് ചെയ്യുക (തലക്കെട്ട് വരി വേണ്ട):</p>
+ <div class="scroll"><table><tr><th>A: പേര്</th><th>B: യൂണിറ്റ്</th><th>C: ഇനം</th><th>D: സ്ഥാനം</th><th>E: ഗ്രേഡ്</th><th>F: ചെസ്റ്റ് നം.</th><th>G: Shri/Smt/Kum</th><th>H: ടീം</th><th>I: പേര് (മലയാളം)</th></tr>
+ <tr><td>Anjana K</td><td>Payyannur Block</td><td>Carnatic Music</td><td>1</td><td>A</td><td>1001</td><td>Kum</td><td></td><td>അഞ്ജന കെ</td></tr><tr><td>Rahul M</td><td>Thalassery Municipality</td><td>100 m - Men (20-40)</td><td>2</td><td></td><td>1002</td><td>Shri</td><td></td><td></td></tr>
+ <tr><td>Sneha P</td><td>Kannur Corporation</td><td>Kalathilakam</td><td>title</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+ <p class="muted">യൂണിറ്റ്: "Payyannur Block", "Thalassery Municipality", "Kannur Corporation" എന്ന രീതിയിൽ (മലയാളത്തിലും ആകാം). ഇനം: ഇംഗ്ലീഷ് അല്ലെങ്കിൽ മലയാളം പേര് — പട്ടികയിൽ ഇല്ലെങ്കിൽ എഴുതിയത് പോലെ വരും. സ്ഥാനം: 1, 2, 3, grade (ഗ്രേഡ് മാത്രം), part (പങ്കാളിത്തം), title (Kalathilakam/Kalaprathibha/Kayika Prathibha…). ഉദാഹരണം മാത്രം.</p>
+ <textarea id="pt" placeholder="ഇവിടെ പേസ്റ്റ് ചെയ്യുക"></textarea><div class="row" style="margin-top:8px"><button class="g" id="pchk">പരിശോധിക്കുക</button><button id="padd" disabled>ചേർക്കുക</button></div><div id="pres"></div></div>`;
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9ഀ-ൿ]+/g,'')}
+function parseUnit(t){const n=norm(t);if(!n)return null;const type=/corporation|കോർപ്പറേഷൻ|corp/.test(t.toLowerCase())?'C':/municipal|നഗരസഭ|മുനിസിപ്പ/.test(t.toLowerCase())?'M':/grama|ഗ്രാമ/.test(t.toLowerCase())?'G':/block|ബ്ലോക്ക്/.test(t.toLowerCase())?'B':'';
+ const cand=UNITS.filter(u=>n.startsWith(norm(u.en))||n.startsWith(norm(u.ml))).filter(u=>!type||u.t==type);if(cand.length==1||(cand.length&&type))return{unit:cand[0].id};if(cand.length>1)return{unit:cand.find(u=>u.t=='B')?.id||cand[0].id,warn:'B/M വ്യക്തമല്ല — ബ്ലോക്ക് എടുത്തു'};
+ const base=t.replace(/\b(block( panchayath?)?|municipality|corporation|grama( panchayath?)?)\b/ig,'').trim();return{unit:'_other',unitText:base,unitTextMl:base,unitType:type||'G',warn:'പട്ടികയിൽ ഇല്ലാത്ത യൂണിറ്റ്'}}
+function parseEv(t){const n=norm(t);if(!n)return null;const e=EVENTS.find(e=>norm(e.en)==n||norm(e.ml)==n)||EVENTS.find(e=>norm(e.en).startsWith(n)||norm(e.ml).startsWith(n));return e?{ev:e.id}:{ev:'_other',evText:t.trim(),evTextMl:t.trim(),warn:'ഇനം പട്ടികയിൽ ഇല്ല — എഴുതിയത് പോലെ'}}
+function parseTitle(t){const n=norm(t);const k=Object.keys(TITLES).find(k=>norm(TITLES[k][0])==n||norm(TITLES[k][1])==n||norm(TITLES[k][0]).startsWith(n));return k?{title:k}:{title:'',titleText:t.trim()}}
+let parsed=[];
+B.paste=()=>{$('#pchk').onclick=()=>{parsed=[];const rows=$('#pt').value.split(/\r?\n/).filter(l=>l.trim());const out=[];
+ rows.forEach((l,i)=>{const c=l.split('\t').map(x=>x.trim());const [name,unit,ev,pos,grade,chest,sal,team,nameMl]=c;const o={name,chest,team,nameMl,grade:(grade||'').toUpperCase().replace(/[^ABC]/g,'').slice(0,1),warn:[],err:[]};
+  const p=String(pos||'').toLowerCase();o.res=['1','2','3'].includes(p)?p:p.startsWith('t')||/പട്ടം|തിലക|പ്രതിഭ/.test(ev||'')?'title':p.startsWith('g')?'grade':p.startsWith('p')||!p?(o.grade?'grade':'part'):'part';
+  o.sal=['Shri','Smt','Kum'].find(x=>x.toLowerCase()==(sal||'').toLowerCase())||'Shri';
+  if(!name)o.err.push('പേര് ഇല്ല');const u=parseUnit(unit||'');if(!u)o.err.push('യൂണിറ്റ് ഇല്ല');else{const {warn:w,...uu}=u;Object.assign(o,uu);if(w)o.warn.push(w)}
+  if(o.res=='title')Object.assign(o,parseTitle(ev||''));else{const e=parseEv(ev||'');if(!e)o.err.push('ഇനം ഇല്ല');else{const {warn:w,...ee}=e;Object.assign(o,ee);if(w)o.warn.push(w)}}
+  out.push(o)});parsed=out;
+ $('#pres').innerHTML=`<p><b>${out.filter(o=>!o.err.length).length}</b> ശരി · <span class="err">${out.filter(o=>o.err.length).length} പിശക് (ചേർക്കില്ല)</span></p><div class="scroll"><table><tr><th>#</th><th>പേര്</th><th>യൂണിറ്റ്</th><th>ഇനം</th><th>ഫലം</th><th>കുറിപ്പ്</th></tr>${out.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.name)}</td><td>${esc(unitOf(o).ml)}</td><td>${esc(o.res=='title'?'—':evOf(o).ml)}</td><td>${esc(resTxt(o))}</td><td class="${o.err.length?'err':'muted'}">${esc([...o.err,...o.warn].join(', '))}</td></tr>`).join('')}</table></div>`;
+ $('#padd').disabled=!out.some(o=>!o.err.length)};
+ $('#padd').onclick=async()=>{const ok=parsed.filter(o=>!o.err.length);let i=0;const t0=Date.now();for(const o of ok){const {err,warn,...r}=o;await put({...r,id:uid(),created:new Date(t0+i++).toISOString(),by:me().id})}toast(ok.length+' എണ്ണം ചേർത്തു');parsed=[];tab='print';render()}};
+V.setup=()=>{const s=S.settings,i=(k,l,t='text',c='')=>`<div class="${c}"><label>${l}</label><input data-k="${k}" type="${t}" value="${esc(s[k])}"></div>`,ta=(k,l)=>`<div><label>${l}</label><textarea data-k="${k}" style="min-height:64px;font-family:inherit">${esc(s[k])}</textarea></div>`;
+ const img=(k,l)=>`<div><label>${l}</label><div class="row">${s[k]?`<img src="${esc(s[k])}" alt="" style="height:50px;border:1px solid var(--line);border-radius:6px"><button type="button" class="s g" data-rm="${k}">നീക്കുക</button>`:''}<input type="file" accept="image/*" data-img="${k}"></div></div>`;
+ const sel=(k,l,o)=>`<div><label>${l}</label><select data-k="${k}">${o.map(([v,t])=>`<option value="${v}" ${s[k]==v?'selected':''}>${t}</option>`).join('')}</select></div>`;
+ return `<form id="sf"><div class="two"><div><div class="card"><h2>മേള വിവരങ്ങൾ</h2><div class="f">${sel('level','തലം',[['District','ജില്ലാതലം'],['Block','ബ്ലോക്ക്തലം'],['Municipality','നഗരസഭാതലം'],['Grama','ഗ്രാമപഞ്ചായത്ത്തലം']])}${i('distEn','District (English)')}${i('distMl','ജില്ല (മലയാളം)')}${i('place','Place (സർട്ടിഫിക്കറ്റിൽ)')}
+ ${i('dateFrom','ആരംഭം','date')}${i('dateTo','സമാപനം','date')}${i('certDate','സർട്ടിഫിക്കറ്റ് തീയതി','date')}${i('venueEn','Venue (English)','text','w2')}${i('venueMl','വേദി (മലയാളം)','text','w2')}</div></div>
+ <div class="card"><h2>ഡിസൈൻ</h2><div class="f">${sel('lang','ഭാഷ',[['en','English (അനുബന്ധം 1)'],['ml','മലയാളം']])}${sel('border','ബോർഡർ',[['kasavu','കസവ് (സ്വർണ്ണം + മെറൂൺ)'],['floral','പുഷ്പ മാതൃക'],['simple','ലളിതം (ഇരട്ട വര)'],['none','ഇല്ല — പ്രീ-പ്രിന്റഡ് പേപ്പർ']])}
+ <div class="w2 chips"><label><input type="checkbox" data-k="showNo" ${s.showNo?'checked':''}>സർട്ടിഫിക്കറ്റ് നമ്പർ</label><label><input type="checkbox" data-k="showChest" ${s.showChest?'checked':''}>ചെസ്റ്റ് നമ്പർ</label></div>
+ ${img('emblem','മുകളിലെ മുദ്ര (നടുവിൽ)')}${img('logo','ലോഗോ (വലത് മുകളിൽ)')}</div></div></div>
+ <div><div class="card"><h2>ഒപ്പുകൾ</h2><div class="f"><div class="w2 chips"><label><input type="checkbox" data-k="useS1" ${s.useS1?'checked':''}>ഇടത് ഒപ്പ്</label></div>${i('s1','പേര്')}${ta('s1d','പദവി')}${img('sig1img','ഒപ്പ് ചിത്രം (ഐച്ഛികം)')}
+ <div class="w2 chips"><label><input type="checkbox" data-k="useS2" ${s.useS2?'checked':''}>വലത് ഒപ്പ്</label></div>${i('s2','പേര്')}${ta('s2d','പദവി')}${img('sig2img','ഒപ്പ് ചിത്രം (ഐച്ഛികം)')}</div></div>
+ <div class="card" style="padding:10px"><div class="pv" id="pv"></div></div></div></div><div class="row end"><button class="big">സേവ് ചെയ്യുക</button></div></form>`};
+B.setup=()=>{const sample={name:'Name of Participant',sal:'Kum',unit:UNITS[0].id,ev:'K07',res:'1',grade:'A',chest:'1001'};
+ const read=()=>{const o={};$$('#sf [data-k]').forEach(x=>o[x.dataset.k]=x.type=='checkbox'?x.checked:x.value);return o};
+ const pv=()=>{const keep=S.settings;S.settings={...keep,...read()};preview($('#pv'),sample,1);S.settings=keep};pv();
+ $('#sf').addEventListener('input',()=>{busy=true;clearTimeout(pv._t);pv._t=setTimeout(pv,300)});
+ $('#sf').onsubmit=async e=>{e.preventDefault();await putSet(read());busy=false;toast('സേവ് ചെയ്തു');render()};
+ $$('[data-img]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,360/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);await putSet({...read(),[inp.dataset.img]:c.toDataURL('image/png')});busy=false;render()};im.src=rd.result};rd.readAsDataURL(f)});
+ $$('[data-rm]').forEach(b=>b.onclick=async()=>{await putSet({[b.dataset.rm]:''});render()})};
+V.data=()=>`<div class="card"><h2>ബാക്കപ്പ്</h2><p>${cloud?'ഡാറ്റ പങ്കിട്ട ഡാറ്റാബേസിലാണ്. ഷെയർ ചെയ്ത ലിങ്ക് ഉള്ള ജീവനക്കാർക്ക് (Contributor/Editor) ഒരേ സമയം ചേർക്കാം.':'ഡാറ്റ ഈ ബ്രൗസറിൽ മാത്രമാണ് — ബാക്കപ്പ് എടുത്ത് സൂക്ഷിക്കുക.'} ആകെ ${Object.keys(S.certs).length} സർട്ടിഫിക്കറ്റ് വിവരങ്ങൾ.</p>
+ <div class="row"><button class="y" id="bk">ബാക്കപ്പ് ഡൗൺലോഡ് (.json)</button><label class="btn" style="margin:0;color:#fff">പുനഃസ്ഥാപിക്കുക<input type="file" id="rs" accept=".json" hidden></label><button class="g" id="cv">ലിസ്റ്റ് CSV (Excel)</button><button class="r" id="wipe">എല്ലാം മായ്ക്കുക</button></div></div>`;
+async function dl(name,data,type){if(DL){try{await DL.save({filename:name,data});toast('സേവ്: '+name)}catch(e){toast('നിരസിച്ചു')}return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+B.data=()=>{$('#bk').onclick=()=>dl('certificates_backup.json',JSON.stringify({app:'ko-cert',settings:S.settings,certs:S.certs,users:S.users}),'application/json');
+ $('#cv').onclick=()=>{const L=Object.values(S.certs).sort(sorter);dl('certificates_list.csv','﻿'+[['No','Name','Chest','Unit','Event','Result','Printed','Added by'],...L.map((c,i)=>[i+1,c.name,c.chest||'',unitOf(c).en,c.res=='title'?'':evOf(c).en,resTxt(c),c.printed?'Yes':'',c.by||''])].map(r=>r.map(v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n'),'text/csv')};
+ $('#rs').onchange=async e=>{const f=e.target.files[0];if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(x){return toast('ഫയൽ ശരിയല്ല')}if(d.app!='ko-cert')return toast('ഈ സോഫ്റ്റ്‌വെയറിന്റെ ബാക്കപ്പ് അല്ല');if(!await ask('ബാക്കപ്പിലെ വിവരങ്ങൾ ചേർക്കട്ടെ?'))return;for(const c of Object.values(d.certs||{}))await put(c);for(const u of Object.values(d.users||{}))if(u&&u.id&&!S.users[u.id])await putUser(u);await putSet(d.settings||{});toast('പുനഃസ്ഥാപിച്ചു');render()};
+ $('#wipe').onclick=async()=>{if(!await ask('എല്ലാ സർട്ടിഫിക്കറ്റ് വിവരങ്ങളും മായ്ക്കട്ടെ? തിരിച്ചെടുക്കാനാവില്ല.'))return;for(const id of Object.keys(S.certs))await del(id);render()}};
+V.users=()=>{const my=me(),L=Object.values(S.users).sort((a,b)=>(a.created||'').localeCompare(b.created||''));
+ return `<div class="two"><form class="card" id="uf" autocomplete="off"><h2>പുതിയ ഉപയോക്താവിനെ ചേർക്കുക</h2><div class="f">
+ <div class="w2"><label>പേര്</label><input name="name" required></div>
+ <div><label>User ID</label><input name="id" required autocapitalize="off" spellcheck="false" autocomplete="off"></div>
+ <div><label>റോൾ</label><select name="role"><option value="op">ഓപ്പറേറ്റർ</option><option value="admin">അഡ്മിൻ</option></select></div>
+ <div><label>Password</label><input name="pw" type="password" required autocomplete="new-password"></div>
+ <div><label>Password വീണ്ടും</label><input name="pw2" type="password" required autocomplete="new-password"></div></div>
+ <div id="uerr" class="err"></div><div class="row end"><button>ചേർക്കുക</button></div>
+ <p class="muted"><b>ഓപ്പറേറ്റർ:</b> വിജയികളെ ചേർക്കാം, തിരുത്താം, പ്രിന്റ് ചെയ്യാം. <b>അഡ്മിൻ:</b> ഇതിന് പുറമെ നീക്കം ചെയ്യൽ, ക്രമീകരണങ്ങൾ, ബാക്കപ്പ്, ഉപയോക്താക്കൾ. User ID-യും Password-ഉം ഉപയോക്താവിന് നേരിട്ട് നൽകുക; ആദ്യ ലോഗിന് ശേഷം അവർക്ക് സ്വയം Password മാറ്റാം.</p></form>
+ <div class="card"><h2>ഉപയോക്താക്കൾ (${L.length})</h2><div class="scroll"><table class="stack"><thead><tr><th>User ID</th><th>പേര്</th><th>റോൾ</th><th>നില</th><th>അവസാന ലോഗിൻ</th><th></th></tr></thead><tbody>
+ ${L.map(u=>`<tr><td><b>${esc(u.id)}</b></td><td>${esc(u.name)}</td><td>${u.role=='admin'?'അഡ്മിൻ':'ഓപ്പറേറ്റർ'}</td><td>${u.active===false?'<span class="err">നിർത്തി</span>':'സജീവം'}</td><td>${u.lastLogin?esc(new Date(u.lastLogin).toLocaleString('en-IN')):'<span class="muted">—</span>'}</td>
+ <td class="row">${u.id==my.id?'<span class="muted">(നിങ്ങൾ)</span>':`<button class="s g" data-rp="${esc(u.id)}">Password റീസെറ്റ്</button><button class="s g" data-ro="${esc(u.id)}">${u.role=='admin'?'ഓപ്പറേറ്റർ ആക്കുക':'അഡ്മിൻ ആക്കുക'}</button><button class="s g" data-ac="${esc(u.id)}">${u.active===false?'സജീവമാക്കുക':'നിർത്തുക'}</button><button class="s r" data-ud="${esc(u.id)}">✕</button>`}</td></tr>`).join('')}</tbody></table></div></div></div>`};
+B.users=()=>{$('#uf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),id=String(f.id||'').trim().toLowerCase();const v=idCheck(id)||pwCheck(f.pw,f.pw2);if(v)return $('#uerr').textContent=v;
+  await newUser(id,f.name,f.role=='admin'?'admin':'op',f.pw);toast('ചേർത്തു: '+id);render()};
+ $$('[data-rp]').forEach(b=>b.onclick=()=>{const u=S.users[b.dataset.rp];pwDialog(u.id+' — പുതിയ Password',false,async f=>{if(pwCheck(f.n,f.n2))return'';await setPw(S.users[u.id],f.n);toast(u.id+' — Password മാറ്റി')})});
+ $$('[data-ro]').forEach(b=>b.onclick=async()=>{const u=S.users[b.dataset.ro];await putUser({...u,role:u.role=='admin'?'op':'admin'});render()});
+ $$('[data-ac]').forEach(b=>b.onclick=async()=>{const u=S.users[b.dataset.ac];await putUser({...u,active:u.active===false});render()});
+ $$('[data-ud]').forEach(b=>b.onclick=async()=>{if(await ask(b.dataset.ud+' എന്ന ഉപയോക്താവിനെ നീക്കം ചെയ്യട്ടെ?')){await delUser(b.dataset.ud);render()}})};
+$('#ov').addEventListener('click',e=>{if(e.target.id=='ov')closeDlg()});
+loadLocal();render();initCloud();
+
+}
+</script>
+</body>
+</html>
