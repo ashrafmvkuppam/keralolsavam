@@ -193,8 +193,8 @@ const DEF={distEn:'Kannur',distMl:'കണ്ണൂർ',level:'District',dateFrom
  s1:'Adv. Binoy Kurian',s1d:'Chairman, Organising Committee\nPresident, District Panchayath',s2:'Prasad P.T.',s2d:'General Convener, Organising Committee\nSecretary, District Panchayath',
  lang:'en',border:'kasavu',certDate:'2026-12-22',showNo:true,showChest:true,emblem:'',logo:'',sig1img:'',sig2img:'',useS1:true,useS2:true};
 let S={settings:{...DEF},certs:{},users:{}},DB=null,DL=null,cloud=false,usersReady=true,usersErr='';const LS='ko-cert-2026';
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){S.certs=d.certs||{};S.users=d.users||{};S.settings={...DEF,...d.settings}}}catch(e){}}
-function saveLocal(){if(cloud)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('സൂക്ഷിക്കാൻ കഴിഞ്ഞില്ല — ബാക്കപ്പ് എടുക്കുക')}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){S.certs=d.certs||{};S.users=d.accounts||{};S.settings={...DEF,...d.settings}}}catch(e){}}
+function saveLocal(){if(cloud)return;try{localStorage.setItem(LS,JSON.stringify({settings:S.settings,certs:S.certs,accounts:S.users}))}catch(e){toast('സൂക്ഷിക്കാൻ കഴിഞ്ഞില്ല — ബാക്കപ്പ് എടുക്കുക')}}
 const wq={};const cw=(p,d)=>{const q=(wq[p]||Promise.resolve()).then(()=>d===null?DB.doc(p).delete():DB.doc(p).set(d)).catch(e=>toast('സേവ് പരാജയം: '+(e&&e.code||e)));wq[p]=q;return q};
 async function put(o){S.certs={...S.certs,[o.id]:o};if(cloud)await cw('certs/'+o.id,clone(o));else saveLocal()}
 async function del(id){const c={...S.certs};delete c[id];S.certs=c;if(cloud)await cw('certs/'+id,null);else saveLocal()}
@@ -285,10 +285,11 @@ function authView(){const first=!Object.keys(S.users).length;$('#tabs').hidden=t
  <div><label>Password</label><input name="pw" type="password" required autocomplete="${first?'new-password':'current-password'}"></div>
  ${first?'<div><label>Password വീണ്ടും</label><input name="pw2" type="password" required autocomplete="new-password"></div>':''}</div>
  <div id="lerr" class="err" role="alert"></div><button class="big" style="width:100%;justify-content:center;margin-top:8px">${first?'ഉണ്ടാക്കി ലോഗിൻ ചെയ്യുക':'ലോഗിൻ'}</button>
- ${first?'':'<p class="muted" style="margin-bottom:0">Password മറന്നാൽ അഡ്മിനെ ബന്ധപ്പെടുക.</p>'}</form>`;
+ ${first?'':'<p class="muted" style="margin-bottom:0"><a href="#" id="forgot">Password മറന്നോ?</a> · ഓപ്പറേറ്റർമാർ അഡ്മിനെ ബന്ധപ്പെടുക.</p>'}</form>`;
+ if($('#forgot'))$('#forgot').onclick=e=>{e.preventDefault();forgotView()};
  $('#lf [name=' + (first?'name':'id') + ']').focus();
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),id=String(f.id||'').trim().toLowerCase(),err=m=>$('#lerr').textContent=m;
-  if(first){if(Object.keys(S.users).length)return render();const v=idCheck(id)||pwCheck(f.pw,f.pw2);if(v)return err(v);await newUser(id,f.name,'admin',f.pw);login(id);return}
+  if(first){if(Object.keys(S.users).length)return render();const v=idCheck(id)||pwCheck(f.pw,f.pw2);if(v)return err(v);await newUser(id,f.name,'admin',f.pw);makeRecovery(()=>login(id));return}
   if(Date.now()<lockUntil)return err('പല തവണ തെറ്റി — '+Math.ceil((lockUntil-Date.now())/1000)+' സെക്കൻഡ് കഴിഞ്ഞ് ശ്രമിക്കുക');
   const u=S.users[id],ok=!!u&&await hash(f.pw||'',u.salt)===u.hash;
   if(!ok){if(++fails>=5){fails=0;lockUntil=Date.now()+60000;return err('5 തവണ തെറ്റി — 1 മിനിറ്റ് കാത്തിരിക്കുക')}return err('User ID അല്ലെങ്കിൽ Password തെറ്റാണ്')}
@@ -300,6 +301,27 @@ function pwDialog(title,needOld,onSave){openDlg(`<h2>${esc(title)}</h2><form id=
  $('#pwf input').focus();$('#pwc').onclick=closeDlg;
  $('#pwf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const m=await onSave(f)||pwCheck(f.n,f.n2);if(m)return $('#pwerr').textContent=m;closeDlg()}}
 const setPw=async(u,pw)=>{const salt=uid()+uid()+uid();await putUser({...u,salt,hash:await hash(pw,salt)})};
+const recGen=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint32Array(12);crypto.getRandomValues(r);const c=[...r].map(x=>A[x%A.length]).join('');return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8)};
+const recNorm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function makeRecovery(then){const code=recGen(),salt=uid()+uid();await putSet({recSalt:salt,recHash:await hash(recNorm(code),salt)});
+ openDlg(`<h2>Recovery Code — എഴുതി സൂക്ഷിക്കുക</h2><p>Password മറന്നാൽ ലോഗിൻ സ്ക്രീനിലെ <b>"Password മറന്നോ?"</b> വഴി ഈ കോഡ് ഉപയോഗിച്ച് പുതിയ Password സെറ്റ് ചെയ്യാം. ഇത് <b>ഇപ്പോൾ മാത്രമേ കാണിക്കൂ</b>.</p>
+ <p style="font:700 26px/1.4 monospace;text-align:center;letter-spacing:.08em;background:var(--panel);border:2px dashed var(--gold);border-radius:10px;padding:12px;user-select:all" id="rcode">${code}</p>
+ <div class="row end"><button type="button" class="g" id="rcp">കോപ്പി</button><button type="button" id="rok">എഴുതി വച്ചു — തുടരുക</button></div>`);
+ $('#rcp').onclick=()=>{try{navigator.clipboard.writeText(code);toast('കോപ്പി ചെയ്തു')}catch(e){}};$('#rok').onclick=()=>{closeDlg();then&&then()}}
+function forgotView(){const has=!!S.settings.recHash,admins=Object.values(S.users).filter(u=>u.role=='admin');
+ $('#view').innerHTML=`<form class="card login" id="ff"><h2>Password മറന്നോ?</h2>${has?`<p class="muted">അഡ്മിൻ അക്കൗണ്ട് ഉണ്ടാക്കിയപ്പോൾ ലഭിച്ച Recovery Code നൽകുക.</p>
+ <div class="f"><div><label>Recovery Code</label><input name="rc" required autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="font-family:monospace;text-transform:uppercase"></div>
+ <div><label>ഏത് അഡ്മിൻ</label><select name="id">${admins.map(u=>`<option value="${esc(u.id)}">${esc(u.id)}${u.name?' — '+esc(u.name):''}</option>`).join('')}</select></div>
+ <div><label>പുതിയ Password</label><input name="n" type="password" required autocomplete="new-password"></div><div><label>പുതിയ Password വീണ്ടും</label><input name="n2" type="password" required autocomplete="new-password"></div></div>
+ <div id="ferr" class="err" role="alert"></div><button class="big" style="width:100%;justify-content:center;margin-top:8px">Password മാറ്റി ലോഗിൻ ചെയ്യുക</button>`
+ :`<p>ഈ ബ്രൗസറിൽ Recovery Code സെറ്റ് ചെയ്തിട്ടില്ല. മറ്റൊരു അഡ്മിൻ ഉണ്ടെങ്കിൽ അവരോട് Password റീസെറ്റ് ചെയ്യാൻ പറയുക.</p><p class="muted">ഇല്ലെങ്കിൽ: F12 → Console-ൽ ഇത് പേസ്റ്റ് ചെയ്ത് Enter (സർട്ടിഫിക്കറ്റുകൾ നഷ്ടപ്പെടില്ല; പുതിയ അഡ്മിൻ ഉണ്ടാക്കാം):</p><textarea readonly style="min-height:70px">const d=JSON.parse(localStorage['ko-cert-2026']);d.accounts={};localStorage['ko-cert-2026']=JSON.stringify(d);location.reload()</textarea>`}
+ <p style="margin-bottom:0"><a href="#" id="fback">← ലോഗിനിലേക്ക് മടങ്ങുക</a></p></form>`;
+ $('#fback').onclick=e=>{e.preventDefault();render()};
+ if(has)$('#ff').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),err=m=>$('#ferr').textContent=m;
+  if(Date.now()<lockUntil)return err('പല തവണ തെറ്റി — '+Math.ceil((lockUntil-Date.now())/1000)+' സെക്കൻഡ് കഴിഞ്ഞ് ശ്രമിക്കുക');
+  if(await hash(recNorm(f.rc),S.settings.recSalt)!==S.settings.recHash){if(++fails>=5){fails=0;lockUntil=Date.now()+60000}return err('Recovery Code തെറ്റാണ്')}
+  const v=pwCheck(f.n,f.n2);if(v)return err(v);const u=S.users[f.id];if(!u)return err('അഡ്മിൻ കണ്ടെത്തിയില്ല');
+  fails=0;const salt=uid()+uid()+uid();await putUser({...u,active:true,salt,hash:await hash(f.n,salt),lastLogin:now()});toast('Password മാറ്റി');login(u.id)}}
 function changeMyPw(){const u=me();pwDialog('എന്റെ Password മാറ്റുക',true,async f=>{if(await hash(f.o,u.salt)!==u.hash)return'ഇപ്പോഴത്തെ Password തെറ്റാണ്';if(pwCheck(f.n,f.n2))return'';await setPw(u,f.n);toast('Password മാറ്റി')})}
 
 /* ---------- views ---------- */
@@ -418,10 +440,10 @@ V.users=()=>{const my=me(),L=Object.values(S.users).sort((a,b)=>(a.created||'').
  <div><label>Password വീണ്ടും</label><input name="pw2" type="password" required autocomplete="new-password"></div></div>
  <div id="uerr" class="err"></div><div class="row end"><button>ചേർക്കുക</button></div>
  <p class="muted"><b>ഓപ്പറേറ്റർ:</b> വിജയികളെ ചേർക്കാം, തിരുത്താം, പ്രിന്റ് ചെയ്യാം. <b>അഡ്മിൻ:</b> ഇതിന് പുറമെ നീക്കം ചെയ്യൽ, ക്രമീകരണങ്ങൾ, ബാക്കപ്പ്, ഉപയോക്താക്കൾ. User ID-യും Password-ഉം ഉപയോക്താവിന് നേരിട്ട് നൽകുക; ആദ്യ ലോഗിന് ശേഷം അവർക്ക് സ്വയം Password മാറ്റാം.</p></form>
- <div class="card"><h2>ഉപയോക്താക്കൾ (${L.length})</h2><div class="scroll"><table class="stack"><thead><tr><th>User ID</th><th>പേര്</th><th>റോൾ</th><th>നില</th><th>അവസാന ലോഗിൻ</th><th></th></tr></thead><tbody>
+ <div><div class="card"><h2>Recovery Code</h2><p style="margin-top:0">${S.settings.recHash?'സെറ്റ് ചെയ്തിട്ടുണ്ട് ✓ — അഡ്മിൻ Password മറന്നാൽ ലോഗിൻ സ്ക്രീനിലെ "Password മറന്നോ?" വഴി ഉപയോഗിക്കാം.':'<span class="err">സെറ്റ് ചെയ്തിട്ടില്ല</span> — Password മറന്നാൽ തിരിച്ചുകയറാൻ ഇത് ഉണ്ടാക്കുക.'}</p><button type="button" class="y" id="mkrec">${S.settings.recHash?'പുതിയ Recovery Code ഉണ്ടാക്കുക (പഴയത് റദ്ദാകും)':'Recovery Code ഉണ്ടാക്കുക'}</button></div><div class="card"><h2>ഉപയോക്താക്കൾ (${L.length})</h2><div class="scroll"><table class="stack"><thead><tr><th>User ID</th><th>പേര്</th><th>റോൾ</th><th>നില</th><th>അവസാന ലോഗിൻ</th><th></th></tr></thead><tbody>
  ${L.map(u=>`<tr><td><b>${esc(u.id)}</b></td><td>${esc(u.name)}</td><td>${u.role=='admin'?'അഡ്മിൻ':'ഓപ്പറേറ്റർ'}</td><td>${u.active===false?'<span class="err">നിർത്തി</span>':'സജീവം'}</td><td>${u.lastLogin?esc(new Date(u.lastLogin).toLocaleString('en-IN')):'<span class="muted">—</span>'}</td>
- <td class="row">${u.id==my.id?'<span class="muted">(നിങ്ങൾ)</span>':`<button class="s g" data-rp="${esc(u.id)}">Password റീസെറ്റ്</button><button class="s g" data-ro="${esc(u.id)}">${u.role=='admin'?'ഓപ്പറേറ്റർ ആക്കുക':'അഡ്മിൻ ആക്കുക'}</button><button class="s g" data-ac="${esc(u.id)}">${u.active===false?'സജീവമാക്കുക':'നിർത്തുക'}</button><button class="s r" data-ud="${esc(u.id)}">✕</button>`}</td></tr>`).join('')}</tbody></table></div></div></div>`};
-B.users=()=>{$('#uf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),id=String(f.id||'').trim().toLowerCase();const v=idCheck(id)||pwCheck(f.pw,f.pw2);if(v)return $('#uerr').textContent=v;
+ <td class="row">${u.id==my.id?'<span class="muted">(നിങ്ങൾ)</span>':`<button class="s g" data-rp="${esc(u.id)}">Password റീസെറ്റ്</button><button class="s g" data-ro="${esc(u.id)}">${u.role=='admin'?'ഓപ്പറേറ്റർ ആക്കുക':'അഡ്മിൻ ആക്കുക'}</button><button class="s g" data-ac="${esc(u.id)}">${u.active===false?'സജീവമാക്കുക':'നിർത്തുക'}</button><button class="s r" data-ud="${esc(u.id)}">✕</button>`}</td></tr>`).join('')}</tbody></table></div></div></div></div>`};
+B.users=()=>{$('#mkrec').onclick=async()=>{if(S.settings.recHash&&!await ask('പഴയ Recovery Code റദ്ദാക്കി പുതിയത് ഉണ്ടാക്കട്ടെ?'))return;makeRecovery(render)};$('#uf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),id=String(f.id||'').trim().toLowerCase();const v=idCheck(id)||pwCheck(f.pw,f.pw2);if(v)return $('#uerr').textContent=v;
   await newUser(id,f.name,f.role=='admin'?'admin':'op',f.pw);toast('ചേർത്തു: '+id);render()};
  $$('[data-rp]').forEach(b=>b.onclick=()=>{const u=S.users[b.dataset.rp];pwDialog(u.id+' — പുതിയ Password',false,async f=>{if(pwCheck(f.n,f.n2))return'';await setPw(S.users[u.id],f.n);toast(u.id+' — Password മാറ്റി')})});
  $$('[data-ro]').forEach(b=>b.onclick=async()=>{const u=S.users[b.dataset.ro];await putUser({...u,role:u.role=='admin'?'op':'admin'});render()});
